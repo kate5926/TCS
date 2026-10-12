@@ -1,0 +1,124 @@
+{
+  "nav": {
+    "inicio": "Inicio",
+    "placas": "Registro de Placas",
+    "conductores": "Registro de Conductores",
+    "clima": "Clima en rutas"
+  },
+  "home": {
+    "placasTile": "Registro de Placas",
+    "conductoresTile": "Registro de Conductores",
+    "climaTile": "Clima en rutas",
+    "titulo": "Panel de control",
+    "subtitulo": "Gestiona las placas y los conductores de la flota de carga pesada, en tiempo real.",
+    "totalPlacas": "Placas registradas",
+    "totalConductores": "Conductores registrados",
+    "enLinea": "Usuarios en línea",
+    "modulos": "Módulos",
+    "abrir": "Abrir",
+    "placasDesc": "Registra tractos y carretas con su número de placa.",
+    "conductoresDesc": "Administra los conductores con su DNI y licencia.",
+    "climaDesc": "Consulta el clima actual en las ciudades de las rutas."
+  },
+  "placas": {
+    "addButton": "Agregar placa",
+    "colPlaca": "Placa",
+    "colCategoria": "Categoría",
+    "modalNew": "Nueva placa",
+    "modalEdit": "Editar placa",
+    "placeholderPlaca": "Placa (ej. ABC-123)",
+    "categoriaLabel": "Categoría",
+    "categoriaTracto": "Tracto",
+    "categoriaCarreta": "Carreta",
+    "saveNew": "Agregar placa",
+    "saveEdit": "Guardar cambios",
+    "editButton": "Editar",
+    "deleteButton": "Eliminar",
+    "confirmDelete": "¿Eliminar esta placa?",
+    "errorGeneric": "Error al guardar la placa",
+    "listado": "Listado de placas",
+    "vacio": "Agrega la primera placa con el botón de arriba."
+  },
+  "conductores": {
+    "addButton": "Agregar conductor",
+    "colNombre": "Nombre",
+    "colDni": "DNI",
+    "colLicencia": "N° Licencia",
+    "modalNew": "Nuevo conductor",
+    "modalEdit": "Editar conductor",
+    "placeholderNombre": "Nombre completo",
+    "placeholderDni": "DNI (8 dígitos)",
+    "placeholderLicencia": "Número de licencia",
+    "saveNew": "Agregar conductor",
+    "saveEdit": "Guardar cambios",
+    "editButton": "Editar",
+    "deleteButton": "Eliminar",
+    "confirmDelete": "¿Eliminar este conductor?",
+    "errorGeneric": "Error al guardar el conductor",
+    "listado": "Listado de conductores",
+    "vacio": "Agrega el primer conductor con el botón de arriba."
+  },
+  "breadcrumb": {
+    "home": "Inicio"
+  },
+  "idioma": "Idioma",
+  "validacion": {
+    "requerido": "Este campo es obligatorio",
+    "nombre": "Solo letras y un espacio entre palabras (ej. Juan Pérez)",
+    "dni": "El DNI debe tener exactamente 8 dígitos",
+    "licencia": "La licencia debe ser 1 letra + 8 dígitos (ej. Q12345678)",
+    "placa": "La placa debe ser 3 letras + 3 dígitos (ej. ABC-123)",
+    "categoria": "Selecciona una categoría"
+  },
+  "clima": {
+    "descripcion": "Clima actual en las principales ciudades de las rutas de transporte. Datos obtenidos de un servicio externo (Open-Meteo).",
+    "actualizar": "Actualizar",
+    "cargando": "Cargando...",
+    "error": "No se pudo conectar con el servicio de clima. Revisa tu conexión a internet.",
+    "humedad": "Humedad",
+    "viento": "Viento",
+    "actualizado": "Actualizado: {hora}",
+    "estado": {
+      "despejado": "Despejado",
+      "nublado": "Parcialmente nublado",
+      "niebla": "Niebla",
+      "lluvia": "Lluvia",
+      "nieve": "Nieve",
+      "chubascos": "Chubascos",
+      "tormenta": "Tormenta"
+    }
+  },
+  "tiempoReal": {
+    "conectados": "En línea: {n}",
+    "sinConexion": "Sin conexión en tiempo real",
+    "placa": {
+      "creado": "Otro usuario registró la placa {placa}",
+      "actualizado": "Otro usuario editó la placa {placa}",
+      "eliminado": "Otro usuario eliminó una placa"
+    },
+    "conductor": {
+      "creado": "Otro usuario registró al conductor {nombre}",
+      "actualizado": "Otro usuario editó al conductor {nombre}",
+      "eliminado": "Otro usuario eliminó un conductor"
+    },
+    "titulo": "Actualización en tiempo real"
+  },
+  "app": {
+    "nombre": "Registro de Flota",
+    "lema": "Placas y conductores",
+    "menu": "Menú"
+  },
+  "comun": {
+    "total": "{n} registros",
+    "buscar": "Buscar...",
+    "acciones": "Acciones",
+    "sinRegistros": "No hay registros",
+    "sinCoincidencias": "Ningún registro coincide con la búsqueda.",
+    "cancelar": "Cancelar",
+    "cerrar": "Cerrar",
+    "errorCarga": "No se pudieron cargar los datos. Revisa que el backend esté encendido."
+  },
+  "bloqueo": {
+    "enEdicion": "En edición por otro usuario"
+  }
+}

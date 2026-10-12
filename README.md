@@ -16,6 +16,8 @@ Repositorio con las tareas del curso. Cada tarea está en su propia carpeta y ti
 | Tarea 04 | Menú desplegable de idioma y validación de formularios con expresiones regulares | [Ver tarea 04](tarea04/) |
 | Tarea 05 | Aplicación basada en componentes distribuidos: diagrama de componentes y consumo de un servicio externo | [Ver tarea 05](tarea05/) |
 | Tarea 06 | Aplicación web publicada en Netlify | [Ver tarea 06](tarea06/) |
+| Tarea 07 | WebSockets: actualización en tiempo real de placas y conductores | [Ver tarea 07](tarea07/) |
+| Tarea 08 | Aplicación n-capas integrada: stateful y stateless, internacionalización, validación front-end y back-end, WebSockets | [Ver tarea 08](tarea08/) |
 
 ---
 
@@ -40,12 +42,18 @@ Diagrama de componentes de la aplicación y consumo del servicio externo Open-Me
 Creación de una cuenta en Netlify y publicación de una aplicación web similar al proyecto del curso.
 Sitio publicado: https://quiet-pony-a83cae.netlify.app
 
+### [Tarea 07 — WebSockets](tarea07/)
+Se agregaron WebSockets (Socket.IO) para que las tablas de placas y conductores se actualicen en tiempo real en todos los navegadores abiertos, con avisos de los cambios y un contador de usuarios en línea.
+
+### [Tarea 08 — Aplicación n-capas integrada](tarea08/)
+Reúne en una sola aplicación todo lo trabajado: arquitectura n-capas, funciones stateful (bloqueo de edición y usuarios en línea) y stateless (validaciones), internacionalización en el front-end y el back-end, validación en ambas capas y WebSockets.
+
 ---
 
 ## Tecnologías utilizadas
 
 - **Frontend:** Vue 3, Vite, vue-router, vue-i18n, axios
-- **Backend:** Node.js, Express, Sequelize
+- **Backend:** Node.js, Express, Sequelize, Socket.IO
 - **Base de datos:** PostgreSQL
 - **Servicios externos:** Open-Meteo
 - **Hosting:** Netlify
