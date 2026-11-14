@@ -1,0 +1,233 @@
+* {
+  box-sizing: border-box;
+}
+
+/* Sin esto, los elementos con display: flex o grid ignorarían el atributo hidden */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f2f5f4;
+  color: #1f2933;
+}
+
+.cabecera {
+  background: #14532d;
+  color: #ffffff;
+  padding: 24px 32px;
+}
+
+.cabecera h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+
+.cabecera p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.cabecera code {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.contenedor {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: grid;
+  gap: 20px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 20px 24px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Filtros */
+.filtros {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+select {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #b7c4bd;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+select:disabled {
+  background: #eef1ef;
+  color: #7b8794;
+}
+
+.estado {
+  grid-column: 1 / -1;
+  margin: 0;
+  min-height: 20px;
+  font-size: 14px;
+  color: #3e4c59;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.estado.cargando::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #15803d;
+  border-top-color: transparent;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fde8e8;
+  color: #9b1c1c;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.error button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #9b1c1c;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* País */
+.pais-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.pais-cabecera img {
+  width: 96px;
+  border: 1px solid #d9e2dc;
+  border-radius: 4px;
+}
+
+.pais-cabecera h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.pais-cabecera p {
+  margin: 0;
+  color: #52606d;
+  font-size: 14px;
+}
+
+/* Tabla */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e4ebe7;
+}
+
+.tabla th {
+  background: #14532d;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.tabla th:first-child {
+  border-top-left-radius: 6px;
+}
+
+.tabla th:last-child {
+  border-top-right-radius: 6px;
+}
+
+.tabla tbody tr:nth-child(even) {
+  background: #f6f9f7;
+}
+
+.tabla td.nativo {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Registro de llamadas */
+h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+
+.ayuda {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #7b8794;
+}
+
+.registro {
+  margin: 0;
+  padding-left: 22px;
+  font-family: Consolas, "Cascadia Mono", monospace;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.registro .ok {
+  color: #15803d;
+  font-weight: 700;
+}
+
+.registro .fallo {
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.registro .tiempo {
+  color: #7b8794;
+}
+
+@media (max-width: 700px) {
+  .filtros {
+    grid-template-columns: 1fr;
+  }
+}

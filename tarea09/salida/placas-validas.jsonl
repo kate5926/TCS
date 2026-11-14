@@ -1,0 +1,6 @@
+{"placa":"ABC-123","conductor":"Juan Perez","marca":"Toyota","anio":2018,"antiguedad":8,"revisionTecnica":"obligatoria"}
+{"placa":"XYZ-987","conductor":"Maria Lopez","marca":"Hyundai","anio":2021,"antiguedad":5,"revisionTecnica":"obligatoria"}
+{"placa":"A1B-234","conductor":"Carlos Ramos","marca":"Kia","anio":2015,"antiguedad":11,"revisionTecnica":"obligatoria"}
+{"placa":"DEF-456","conductor":"Ana Torres","marca":"Chevrolet","anio":2010,"antiguedad":16,"revisionTecnica":"obligatoria"}
+{"placa":"GHI-789","conductor":"Luis Quispe","marca":"Toyota","anio":2024,"antiguedad":2,"revisionTecnica":"no requerida"}
+{"placa":"MNO-654","conductor":"Rosa Huaman","marca":"Mazda","anio":2008,"antiguedad":18,"revisionTecnica":"obligatoria"}

@@ -1,0 +1,14 @@
+{
+  "name": "tarea09-streams-objetos",
+  "version": "1.0.0",
+  "description": "Ejemplo de streams de objetos con Node.js",
+  "type": "commonjs",
+  "scripts": {
+    "basico": "node src/01-basico.js",
+    "sin-objectmode": "node src/02-sin-objectmode.js",
+    "placas": "node src/03-placas.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

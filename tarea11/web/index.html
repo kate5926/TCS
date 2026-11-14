@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Países por región - llamadas asíncronas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Países por región</h1>
+    <p>Consulta de idiomas con llamadas asíncronas (<code>fetch</code> + <code>async/await</code>) al servicio <strong>apicountries.com</strong>.</p>
+  </header>
+
+  <main class="contenedor">
+    <section class="panel filtros">
+      <div class="campo">
+        <label for="region">Región</label>
+        <select id="region" disabled>
+          <option value="">Cargando regiones...</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="pais">País</label>
+        <select id="pais" disabled>
+          <option value="">Primero elige una región</option>
+        </select>
+      </div>
+
+      <p id="estado" class="estado"></p>
+    </section>
+
+    <p id="error" class="error" hidden>
+      <span id="errorTexto"></span>
+      <button type="button" id="reintentar">Reintentar</button>
+    </p>
+
+    <section class="panel" id="panelPais" hidden>
+      <div class="pais-cabecera">
+        <img id="bandera" alt="">
+        <div>
+          <h2 id="nombrePais"></h2>
+          <p id="datosPais"></p>
+        </div>
+      </div>
+
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Idioma (language)</th>
+            <th>Nombre nativo del idioma (native name)</th>
+            <th>ISO 639-1</th>
+            <th>ISO 639-2</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpoTabla"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h3>Llamadas a la API</h3>
+      <p class="ayuda">Cada petición se registra aquí al terminar, con su estado y el tiempo de respuesta.</p>
+      <ol id="registro" class="registro"></ol>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
