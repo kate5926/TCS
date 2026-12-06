@@ -18,6 +18,7 @@ Repositorio con las tareas del curso. Cada tarea está en su propia carpeta y ti
 | Tarea 09 | Streams de objetos con Node.js | [Ver tarea 09](tarea09/) |
 | Tarea 10 | Ejemplo de uso de Web Workers: carga de un CSV y visualización en una tabla HTML | [Ver tarea 10](tarea10/) |
 | Tarea 11 | Uso de llamadas asíncronas en JavaScript: listas de regiones y países con tabla de idiomas | [Ver tarea 11](tarea11/) |
+| Tarea 13 | Ejemplo de Producer / Consumer con RabbitMQ | [Ver tarea 13](tarea13/) |
 
 ---
 
@@ -57,6 +58,9 @@ Página que carga un archivo CSV y lo muestra en una tabla HTML paginada y con b
 ### [Tarea 11 — Llamadas asíncronas](tarea11/)
 Vista con dos listas desplegables encadenadas (región y país) y una tabla con los idiomas del país y su nombre nativo. Los datos se obtienen del servicio apicountries.com con `fetch` y `async/await`, con manejo de errores, cancelación de peticiones y caché.
 
+### [Tarea 13 — Producer / Consumer con RabbitMQ](tarea13/)
+Recreación del tutorial "Hello World!" de RabbitMQ en Python: un producer (`send.py`) envía mensajes a la cola `hello` y un consumer (`receive.py`) los recibe. RabbitMQ se ejecuta con la imagen oficial de Docker mediante `docker compose`.
+
 ---
 
 ## Tecnologías utilizadas
@@ -64,5 +68,6 @@ Vista con dos listas desplegables encadenadas (región y país) y una tabla con 
 - **Frontend:** Vue 3, Vite, vue-router, vue-i18n, axios
 - **Backend:** Node.js, Express, Sequelize, Socket.IO
 - **Base de datos:** PostgreSQL
+- **Mensajería:** RabbitMQ (Docker), Python con pika
 - **Servicios externos:** Open-Meteo
 - **Hosting:** Netlify

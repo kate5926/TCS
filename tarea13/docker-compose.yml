@@ -1,0 +1,11 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbitmq-tarea13
+    hostname: rabbitmq
+    ports:
+      - "5672:5672"     # protocolo AMQP (producer y consumer)
+      - "15672:15672"   # panel web de administracion
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
