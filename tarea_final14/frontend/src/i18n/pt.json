@@ -1,0 +1,205 @@
+{
+  "nav": {
+    "inicio": "Início",
+    "placas": "Registro de Placas",
+    "conductores": "Registro de Motoristas",
+    "clima": "Clima nas rotas",
+    "importar": "Importar placas"
+  },
+  "home": {
+    "placasTile": "Registro de Placas",
+    "conductoresTile": "Registro de Motoristas",
+    "climaTile": "Clima nas rotas",
+    "titulo": "Painel de controle",
+    "subtitulo": "Gerencie as placas e os motoristas da frota de carga pesada, em tempo real.",
+    "totalPlacas": "Placas cadastradas",
+    "totalConductores": "Motoristas cadastrados",
+    "enLinea": "Usuários online",
+    "modulos": "Módulos",
+    "abrir": "Abrir",
+    "placasDesc": "Cadastre cavalos mecânicos e carretas com o número da placa.",
+    "conductoresDesc": "Gerencie os motoristas com documento e CNH.",
+    "climaDesc": "Consulte o clima atual nas cidades das rotas.",
+    "importarDesc": "Carregue um arquivo CSV de placas; ele é validado em um Web Worker e salvo com chamadas assíncronas.",
+    "llamadas": "Chamadas assíncronas",
+    "llamadasTitulo": "Dados do painel carregados em paralelo",
+    "llamadasResumen": "{n} requisições em paralelo com Promise.allSettled · {ms} ms no total",
+    "estadoLlamada": {
+      "pendiente": "Aguardando",
+      "ok": "OK",
+      "error": "Erro"
+    }
+  },
+  "placas": {
+    "addButton": "Adicionar placa",
+    "colPlaca": "Placa",
+    "colCategoria": "Categoria",
+    "modalNew": "Nova placa",
+    "modalEdit": "Editar placa",
+    "placeholderPlaca": "Placa (ex. ABC-123)",
+    "categoriaLabel": "Categoria",
+    "categoriaTracto": "Cavalo mecânico",
+    "categoriaCarreta": "Carreta",
+    "saveNew": "Adicionar placa",
+    "saveEdit": "Salvar alterações",
+    "editButton": "Editar",
+    "deleteButton": "Excluir",
+    "confirmDelete": "Excluir esta placa?",
+    "errorGeneric": "Erro ao salvar a placa",
+    "listado": "Lista de placas",
+    "vacio": "Adicione a primeira placa com o botão acima."
+  },
+  "conductores": {
+    "addButton": "Adicionar motorista",
+    "colNombre": "Nome",
+    "colDni": "Documento",
+    "colLicencia": "Nº CNH",
+    "modalNew": "Novo motorista",
+    "modalEdit": "Editar motorista",
+    "placeholderNombre": "Nome completo",
+    "placeholderDni": "Documento (8 dígitos)",
+    "placeholderLicencia": "Número da CNH",
+    "saveNew": "Adicionar motorista",
+    "saveEdit": "Salvar alterações",
+    "editButton": "Editar",
+    "deleteButton": "Excluir",
+    "confirmDelete": "Excluir este motorista?",
+    "errorGeneric": "Erro ao salvar o motorista",
+    "listado": "Lista de motoristas",
+    "vacio": "Adicione o primeiro motorista com o botão acima."
+  },
+  "breadcrumb": {
+    "home": "Início"
+  },
+  "idioma": "Idioma",
+  "validacion": {
+    "requerido": "Este campo é obrigatório",
+    "nombre": "Apenas letras e um espaço entre palavras (ex. João Silva)",
+    "dni": "O documento deve ter exatamente 8 dígitos",
+    "licencia": "A CNH deve ter 1 letra + 8 dígitos (ex. Q12345678)",
+    "placa": "A placa deve ter 3 letras + 3 dígitos (ex. ABC-123)",
+    "categoria": "Selecione uma categoria",
+    "usuario": "De 4 a 20 letras, números ou sublinhado (sem espaços)",
+    "password": "Mínimo 8 caracteres, com pelo menos uma letra e um número"
+  },
+  "clima": {
+    "descripcion": "Clima atual nas principais cidades das rotas de transporte. Dados de um serviço externo (Open-Meteo).",
+    "actualizar": "Atualizar",
+    "cargando": "Carregando...",
+    "error": "Não foi possível conectar ao serviço de clima. Verifique sua conexão com a internet.",
+    "humedad": "Umidade",
+    "viento": "Vento",
+    "actualizado": "Atualizado: {hora}",
+    "estado": {
+      "despejado": "Céu limpo",
+      "nublado": "Parcialmente nublado",
+      "niebla": "Neblina",
+      "lluvia": "Chuva",
+      "nieve": "Neve",
+      "chubascos": "Pancadas de chuva",
+      "tormenta": "Tempestade"
+    }
+  },
+  "tiempoReal": {
+    "conectados": "Online: {n}",
+    "sinConexion": "Sem conexão em tempo real",
+    "placa": {
+      "creado": "Outro usuário cadastrou a placa {placa}",
+      "actualizado": "Outro usuário editou a placa {placa}",
+      "eliminado": "Outro usuário excluiu uma placa"
+    },
+    "conductor": {
+      "creado": "Outro usuário cadastrou o motorista {nombre}",
+      "actualizado": "Outro usuário editou o motorista {nombre}",
+      "eliminado": "Outro usuário excluiu um motorista"
+    },
+    "titulo": "Atualização em tempo real"
+  },
+  "app": {
+    "nombre": "Registro de Frota",
+    "lema": "Placas e motoristas",
+    "menu": "Menu"
+  },
+  "comun": {
+    "total": "{n} registros",
+    "buscar": "Buscar...",
+    "acciones": "Ações",
+    "sinRegistros": "Nenhum registro",
+    "sinCoincidencias": "Nenhum registro corresponde à busca.",
+    "cancelar": "Cancelar",
+    "cerrar": "Fechar",
+    "errorCarga": "Não foi possível carregar os dados. Verifique se o backend está ligado."
+  },
+  "bloqueo": {
+    "enEdicion": "Em edição por outro usuário",
+    "enEdicionPor": "Em edição por {usuario}"
+  },
+  "auth": {
+    "entrar": "Entrar",
+    "crearCuenta": "Criar conta",
+    "registrarse": "Cadastrar",
+    "usuario": "Usuário",
+    "nombre": "Nome completo",
+    "password": "Senha",
+    "placeholderUsuario": "ex. katherine",
+    "cerrarSesion": "Sair",
+    "ayudaLogin": "Usuário de teste: admin / Admin1234",
+    "ayudaRegistro": "Contas novas têm o perfil operador: cadastram e editam, mas não excluem.",
+    "rol": {
+      "admin": "Administrador",
+      "operador": "Operador"
+    },
+    "motivo": {
+      "TOKEN_EXPIRADO": "Sua sessão expirou. Entre novamente.",
+      "TOKEN_INVALIDO": "Sua sessão não é válida. Entre novamente.",
+      "TOKEN_REQUERIDO": "Entre para continuar."
+    }
+  },
+  "importar": {
+    "paso1": "1. Escolher o arquivo",
+    "paso1Desc": "Arquivo CSV com as colunas placa e categoria (tracto ou carreta).",
+    "ejemplo": "Baixar exemplo (25 linhas)",
+    "ejemploGrande": "Baixar arquivo grande (50 000 linhas)",
+    "elegir": "Clique ou arraste aqui um arquivo CSV",
+    "formato": "Separado por vírgula ou ponto e vírgula; o cabeçalho é opcional",
+    "tamano": "{kb} KB",
+    "procesando": "O Web Worker está validando o arquivo...",
+    "filasProcesadas": "{n} de {total} linhas",
+    "paginaActiva": "Página ativa: {ms} ms",
+    "errorVacio": "O arquivo está vazio.",
+    "errorLectura": "Não foi possível ler o arquivo.",
+    "paso2": "2. Resultado da validação",
+    "validadoEn": "{n} linhas validadas pelo Web Worker em {ms} ms",
+    "filtro": {
+      "todas": "Todas",
+      "valida": "Válidas",
+      "invalida": "Com erros",
+      "repetida": "Repetidas no arquivo",
+      "existe": "Já cadastradas"
+    },
+    "estado": {
+      "valida": "Válida",
+      "invalida": "Com erro",
+      "repetida": "Repetida",
+      "existe": "Já cadastrada"
+    },
+    "motivo": {
+      "repetida": "A placa aparece antes no mesmo arquivo",
+      "existe": "A placa já está cadastrada no sistema"
+    },
+    "colLinea": "Linha",
+    "colDato": "Dado",
+    "colEstado": "Situação",
+    "mostrando": "Mostrando {n} de {total} linhas.",
+    "paso3": "3. Cadastrar as placas válidas",
+    "paso3Desc": "Cada placa é enviada com POST /api/placas, com no máximo {limite} requisições ao mesmo tempo.",
+    "registrar": "Cadastrar {n} placas",
+    "detener": "Parar",
+    "limite": "Por arquivo são cadastradas no máximo as primeiras {n} placas válidas.",
+    "avance": "{hechas} de {total} enviadas",
+    "creadas": "{n} criadas",
+    "rechazadas": "{n} rejeitadas",
+    "duracion": "{s} s",
+    "detenido": "Processo interrompido: as placas restantes não foram enviadas."
+  }
+}

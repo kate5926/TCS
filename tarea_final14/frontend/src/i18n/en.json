@@ -1,0 +1,205 @@
+{
+  "nav": {
+    "inicio": "Home",
+    "placas": "Plate Registration",
+    "conductores": "Driver Registration",
+    "clima": "Route Weather",
+    "importar": "Import plates"
+  },
+  "home": {
+    "placasTile": "Plate Registration",
+    "conductoresTile": "Driver Registration",
+    "climaTile": "Route Weather",
+    "titulo": "Dashboard",
+    "subtitulo": "Manage the plates and drivers of the heavy cargo fleet, in real time.",
+    "totalPlacas": "Registered plates",
+    "totalConductores": "Registered drivers",
+    "enLinea": "Users online",
+    "modulos": "Modules",
+    "abrir": "Open",
+    "placasDesc": "Register tractors and trailers with their plate number.",
+    "conductoresDesc": "Manage drivers with their ID number and license.",
+    "climaDesc": "Check the current weather in the route cities.",
+    "importarDesc": "Load a CSV file of plates; it is validated in a Web Worker and saved with asynchronous calls.",
+    "llamadas": "Asynchronous calls",
+    "llamadasTitulo": "Dashboard data loaded in parallel",
+    "llamadasResumen": "{n} parallel requests with Promise.allSettled · {ms} ms in total",
+    "estadoLlamada": {
+      "pendiente": "Waiting",
+      "ok": "OK",
+      "error": "Error"
+    }
+  },
+  "placas": {
+    "addButton": "Add plate",
+    "colPlaca": "Plate",
+    "colCategoria": "Category",
+    "modalNew": "New plate",
+    "modalEdit": "Edit plate",
+    "placeholderPlaca": "Plate (e.g. ABC-123)",
+    "categoriaLabel": "Category",
+    "categoriaTracto": "Tractor",
+    "categoriaCarreta": "Trailer",
+    "saveNew": "Add plate",
+    "saveEdit": "Save changes",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "confirmDelete": "Delete this plate?",
+    "errorGeneric": "Error saving the plate",
+    "listado": "Plate list",
+    "vacio": "Add the first plate with the button above."
+  },
+  "conductores": {
+    "addButton": "Add driver",
+    "colNombre": "Name",
+    "colDni": "ID Number",
+    "colLicencia": "License No.",
+    "modalNew": "New driver",
+    "modalEdit": "Edit driver",
+    "placeholderNombre": "Full name",
+    "placeholderDni": "ID Number (8 digits)",
+    "placeholderLicencia": "License number",
+    "saveNew": "Add driver",
+    "saveEdit": "Save changes",
+    "editButton": "Edit",
+    "deleteButton": "Delete",
+    "confirmDelete": "Delete this driver?",
+    "errorGeneric": "Error saving the driver",
+    "listado": "Driver list",
+    "vacio": "Add the first driver with the button above."
+  },
+  "breadcrumb": {
+    "home": "Home"
+  },
+  "idioma": "Language",
+  "validacion": {
+    "requerido": "This field is required",
+    "nombre": "Letters only, one space between words (e.g. John Smith)",
+    "dni": "The ID number must have exactly 8 digits",
+    "licencia": "The license must be 1 letter + 8 digits (e.g. Q12345678)",
+    "placa": "The plate must be 3 letters + 3 digits (e.g. ABC-123)",
+    "categoria": "Select a category",
+    "usuario": "4 to 20 letters, numbers or underscore (no spaces)",
+    "password": "At least 8 characters, with at least one letter and one number"
+  },
+  "clima": {
+    "descripcion": "Current weather in the main cities along the transport routes. Data from an external service (Open-Meteo).",
+    "actualizar": "Refresh",
+    "cargando": "Loading...",
+    "error": "Could not connect to the weather service. Check your internet connection.",
+    "humedad": "Humidity",
+    "viento": "Wind",
+    "actualizado": "Updated: {hora}",
+    "estado": {
+      "despejado": "Clear",
+      "nublado": "Partly cloudy",
+      "niebla": "Fog",
+      "lluvia": "Rain",
+      "nieve": "Snow",
+      "chubascos": "Showers",
+      "tormenta": "Thunderstorm"
+    }
+  },
+  "tiempoReal": {
+    "conectados": "Online: {n}",
+    "sinConexion": "No real-time connection",
+    "placa": {
+      "creado": "Another user registered plate {placa}",
+      "actualizado": "Another user edited plate {placa}",
+      "eliminado": "Another user deleted a plate"
+    },
+    "conductor": {
+      "creado": "Another user registered driver {nombre}",
+      "actualizado": "Another user edited driver {nombre}",
+      "eliminado": "Another user deleted a driver"
+    },
+    "titulo": "Real-time update"
+  },
+  "app": {
+    "nombre": "Fleet Registry",
+    "lema": "Plates and drivers",
+    "menu": "Menu"
+  },
+  "comun": {
+    "total": "{n} records",
+    "buscar": "Search...",
+    "acciones": "Actions",
+    "sinRegistros": "No records",
+    "sinCoincidencias": "No records match the search.",
+    "cancelar": "Cancel",
+    "cerrar": "Close",
+    "errorCarga": "Could not load the data. Check that the backend is running."
+  },
+  "bloqueo": {
+    "enEdicion": "Being edited by another user",
+    "enEdicionPor": "Being edited by {usuario}"
+  },
+  "auth": {
+    "entrar": "Sign in",
+    "crearCuenta": "Create account",
+    "registrarse": "Sign up",
+    "usuario": "Username",
+    "nombre": "Full name",
+    "password": "Password",
+    "placeholderUsuario": "e.g. katherine",
+    "cerrarSesion": "Sign out",
+    "ayudaLogin": "Test user: admin / Admin1234",
+    "ayudaRegistro": "New accounts get the operator role: they can add and edit, but not delete.",
+    "rol": {
+      "admin": "Administrator",
+      "operador": "Operator"
+    },
+    "motivo": {
+      "TOKEN_EXPIRADO": "Your session expired. Sign in again.",
+      "TOKEN_INVALIDO": "Your session is not valid. Sign in again.",
+      "TOKEN_REQUERIDO": "Sign in to continue."
+    }
+  },
+  "importar": {
+    "paso1": "1. Choose the file",
+    "paso1Desc": "CSV file with the columns placa and categoria (tracto or carreta).",
+    "ejemplo": "Download sample (25 rows)",
+    "ejemploGrande": "Download large file (50,000 rows)",
+    "elegir": "Click or drop a CSV file here",
+    "formato": "Comma or semicolon separated; the header is optional",
+    "tamano": "{kb} KB",
+    "procesando": "The Web Worker is validating the file...",
+    "filasProcesadas": "{n} of {total} rows",
+    "paginaActiva": "Page responsive: {ms} ms",
+    "errorVacio": "The file is empty.",
+    "errorLectura": "The file could not be read.",
+    "paso2": "2. Validation result",
+    "validadoEn": "{n} rows validated by the Web Worker in {ms} ms",
+    "filtro": {
+      "todas": "All",
+      "valida": "Valid",
+      "invalida": "With errors",
+      "repetida": "Repeated in file",
+      "existe": "Already registered"
+    },
+    "estado": {
+      "valida": "Valid",
+      "invalida": "Error",
+      "repetida": "Repeated",
+      "existe": "Registered"
+    },
+    "motivo": {
+      "repetida": "The plate appears earlier in the same file",
+      "existe": "The plate is already registered"
+    },
+    "colLinea": "Line",
+    "colDato": "Data",
+    "colEstado": "Status",
+    "mostrando": "Showing {n} of {total} rows.",
+    "paso3": "3. Save the valid plates",
+    "paso3Desc": "Each plate is sent with POST /api/placas, with at most {limite} requests at a time.",
+    "registrar": "Save {n} plates",
+    "detener": "Stop",
+    "limite": "Only the first {n} valid plates of a file are saved.",
+    "avance": "{hechas} of {total} sent",
+    "creadas": "{n} created",
+    "rechazadas": "{n} rejected",
+    "duracion": "{s} s",
+    "detenido": "Process stopped: the remaining plates were not sent."
+  }
+}

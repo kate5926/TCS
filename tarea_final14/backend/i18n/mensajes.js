@@ -1,0 +1,97 @@
+// Internacionalizacion del BACKEND.
+// Los servicios lanzan errores con un CODIGO (ej. 'DNI_INVALIDO'),
+
+const IDIOMAS = ['es', 'en', 'pt'];
+
+const MENSAJES = {
+  es: {
+    PLACA_REQUERIDA: 'La placa y la categoría son obligatorias',
+    PLACA_INVALIDA: 'Formato de placa inválido (esperado: ABC-123)',
+    CATEGORIA_INVALIDA: "La categoría debe ser 'tracto' o 'carreta'",
+    PLACA_DUPLICADA: 'Ya existe una placa registrada con el número {placa}',
+    PLACA_NO_EXISTE: 'La placa {id} no existe',
+    CONDUCTOR_REQUERIDO: 'El nombre, el DNI y la licencia son obligatorios',
+    NOMBRE_INVALIDO: 'Nombre inválido (solo letras y espacios)',
+    DNI_INVALIDO: 'DNI inválido (debe tener 8 dígitos)',
+    LICENCIA_INVALIDA: 'Licencia inválida (1 letra + 8 dígitos)',
+    DNI_DUPLICADO: 'Ya existe un conductor registrado con el DNI {dni}',
+    CONDUCTOR_NO_EXISTE: 'El conductor {id} no existe',
+    REGISTRO_BLOQUEADO: 'Otro usuario está editando este registro. Inténtalo cuando termine.',
+    REGISTRO_REQUERIDO: 'El usuario, el nombre y la contraseña son obligatorios',
+    LOGIN_REQUERIDO: 'Ingresa tu usuario y tu contraseña',
+    USUARIO_INVALIDO: 'Usuario inválido (de 4 a 20 letras, números o guion bajo)',
+    PASSWORD_INVALIDO: 'Contraseña inválida (mínimo 8 caracteres, con letras y números)',
+    USUARIO_DUPLICADO: 'El usuario {usuario} ya existe',
+    CREDENCIALES_INVALIDAS: 'Usuario o contraseña incorrectos',
+    TOKEN_REQUERIDO: 'Debes iniciar sesión para usar este servicio',
+    TOKEN_INVALIDO: 'La sesión no es válida. Inicia sesión de nuevo.',
+    TOKEN_EXPIRADO: 'La sesión expiró. Inicia sesión de nuevo.',
+    SIN_PERMISO: 'Tu rol no tiene permiso para esta acción',
+    RUTA_NO_EXISTE: 'El recurso solicitado no existe',
+    JSON_INVALIDO: 'El cuerpo de la petición no es un JSON válido',
+    ERROR_INTERNO: 'Error interno del servidor',
+  },
+  en: {
+    PLACA_REQUERIDA: 'Plate and category are required',
+    PLACA_INVALIDA: 'Invalid plate format (expected: ABC-123)',
+    CATEGORIA_INVALIDA: "Category must be 'tracto' or 'carreta'",
+    PLACA_DUPLICADA: 'A plate with number {placa} is already registered',
+    PLACA_NO_EXISTE: 'Plate {id} does not exist',
+    CONDUCTOR_REQUERIDO: 'Name, ID number and license are required',
+    NOMBRE_INVALIDO: 'Invalid name (letters and spaces only)',
+    DNI_INVALIDO: 'Invalid ID number (must have 8 digits)',
+    LICENCIA_INVALIDA: 'Invalid license (1 letter + 8 digits)',
+    DNI_DUPLICADO: 'A driver with ID number {dni} is already registered',
+    CONDUCTOR_NO_EXISTE: 'Driver {id} does not exist',
+    REGISTRO_BLOQUEADO: 'Another user is editing this record. Try again when they finish.',
+    REGISTRO_REQUERIDO: 'Username, name and password are required',
+    LOGIN_REQUERIDO: 'Enter your username and password',
+    USUARIO_INVALIDO: 'Invalid username (4 to 20 letters, numbers or underscore)',
+    PASSWORD_INVALIDO: 'Invalid password (at least 8 characters, with letters and numbers)',
+    USUARIO_DUPLICADO: 'The username {usuario} already exists',
+    CREDENCIALES_INVALIDAS: 'Incorrect username or password',
+    TOKEN_REQUERIDO: 'You must sign in to use this service',
+    TOKEN_INVALIDO: 'Your session is not valid. Sign in again.',
+    TOKEN_EXPIRADO: 'Your session expired. Sign in again.',
+    SIN_PERMISO: 'Your role is not allowed to do this',
+    RUTA_NO_EXISTE: 'The requested resource does not exist',
+    JSON_INVALIDO: 'The request body is not valid JSON',
+    ERROR_INTERNO: 'Internal server error',
+  },
+  pt: {
+    PLACA_REQUERIDA: 'A placa e a categoria são obrigatórias',
+    PLACA_INVALIDA: 'Formato de placa inválido (esperado: ABC-123)',
+    CATEGORIA_INVALIDA: "A categoria deve ser 'tracto' ou 'carreta'",
+    PLACA_DUPLICADA: 'Já existe uma placa cadastrada com o número {placa}',
+    PLACA_NO_EXISTE: 'A placa {id} não existe',
+    CONDUCTOR_REQUERIDO: 'O nome, o documento e a CNH são obrigatórios',
+    NOMBRE_INVALIDO: 'Nome inválido (apenas letras e espaços)',
+    DNI_INVALIDO: 'Documento inválido (deve ter 8 dígitos)',
+    LICENCIA_INVALIDA: 'CNH inválida (1 letra + 8 dígitos)',
+    DNI_DUPLICADO: 'Já existe um motorista cadastrado com o documento {dni}',
+    CONDUCTOR_NO_EXISTE: 'O motorista {id} não existe',
+    REGISTRO_BLOQUEADO: 'Outro usuário está editando este registro. Tente quando ele terminar.',
+    REGISTRO_REQUERIDO: 'O usuário, o nome e a senha são obrigatórios',
+    LOGIN_REQUERIDO: 'Informe seu usuário e sua senha',
+    USUARIO_INVALIDO: 'Usuário inválido (de 4 a 20 letras, números ou sublinhado)',
+    PASSWORD_INVALIDO: 'Senha inválida (mínimo 8 caracteres, com letras e números)',
+    USUARIO_DUPLICADO: 'O usuário {usuario} já existe',
+    CREDENCIALES_INVALIDAS: 'Usuário ou senha incorretos',
+    TOKEN_REQUERIDO: 'Você precisa entrar para usar este serviço',
+    TOKEN_INVALIDO: 'A sessão não é válida. Entre novamente.',
+    TOKEN_EXPIRADO: 'A sessão expirou. Entre novamente.',
+    SIN_PERMISO: 'Seu perfil não tem permissão para esta ação',
+    RUTA_NO_EXISTE: 'O recurso solicitado não existe',
+    JSON_INVALIDO: 'O corpo da requisição não é um JSON válido',
+    ERROR_INTERNO: 'Erro interno do servidor',
+  },
+};
+
+// Devuelve el texto del codigo en el idioma pedido, reemplazando {param}.
+function traducir(idioma, codigo, params = {}) {
+  const diccionario = MENSAJES[idioma] || MENSAJES.es;
+  const texto = diccionario[codigo] || MENSAJES.es[codigo] || codigo;
+  return texto.replace(/\{(\w+)\}/g, (_, clave) => params[clave] ?? `{${clave}}`);
+}
+
+module.exports = { IDIOMAS, traducir };
