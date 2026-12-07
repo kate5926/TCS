@@ -4,7 +4,8 @@
   "type": "commonjs",
   "scripts": {
     "dev": "nodemon server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "datos-demo": "node scripts/datosDemo.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

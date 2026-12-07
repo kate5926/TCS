@@ -403,6 +403,7 @@ tarea_final14/
 │   ├── .env.example                      M  JWT_SECRET, JWT_EXPIRA, ADMIN_USUARIO, ADMIN_PASSWORD, DATABASE_URL
 │   ├── server.js                         M  rutas /api/auth, admin inicial, 404 y 400 en JSON
 │   ├── config/db.js                      M  DATABASE_URL con SSL para el despliegue
+│   ├── scripts/datosDemo.js              N  npm run datos-demo (datos para la presentación)
 │   ├── config/jwt.js                     N
 │   ├── middleware/autenticacion.js       N  autenticar (JWT) y autorizar (rol)
 │   ├── models/Usuario.js                 N
@@ -492,7 +493,7 @@ Requisitos: Node.js y PostgreSQL con una base de datos llamada `katwil` (o la qu
 
 ## Despliegue
 
-La aplicación se puede publicar en internet con tres servicios gratuitos, cada uno para una capa:
+La aplicación se puede publicar en internet con tres servicios gratuitos, cada uno para una capa. La guía paso a paso, con el guion de la demostración, está en [GUIA_PRESENTACION.md](GUIA_PRESENTACION.md).
 
 | Capa | Servicio | Motivo |
 |------|----------|--------|
@@ -516,6 +517,8 @@ flowchart LR
 | `frontend/public/_redirects` | Netlify responde `index.html` en cualquier ruta, así recargar en `/placas` no da 404 (el router usa `createWebHistory`) |
 | `frontend/netlify.toml` | Comando de build (`npm run build`) y carpeta a publicar (`dist`) |
 | `backend/config/db.js` | Acepta `DATABASE_URL` (cadena de conexión del proveedor) con SSL activado. Sin esa variable se usan las `DB_*` locales como antes |
+| `render.yaml` (raíz del repositorio) | Blueprint de Render: crea el servicio del back-end con su configuración y genera `JWT_SECRET` automáticamente |
+| `backend/scripts/datosDemo.js` | `npm run datos-demo`: carga placas, conductores y un usuario operador usando los servicios de la capa de negocio. Se puede ejecutar varias veces sin duplicar |
 
 En desarrollo no cambia nada: sin variables nuevas, todo sigue usando `localhost`.
 
@@ -523,23 +526,118 @@ En desarrollo no cambia nada: sin variables nuevas, todo sigue usando `localhost
 
 1. **Base de datos (Neon):** crear un proyecto y copiar la cadena de conexión (`postgresql://...?sslmode=require`). Las tablas y el usuario admin los crea el back-end al iniciar.
 
-2. **Back-end (Render):** *New > Web Service*, conectar el repositorio y configurar:
+2. **Back-end (Render):** *New > Blueprint* y elegir el repositorio. Render lee `render.yaml` y solo pide `DATABASE_URL` y `ADMIN_PASSWORD`:
 
-   | Campo | Valor |
-   |-------|-------|
+   | Configuración (desde `render.yaml`) | Valor |
+   |-------------------------------------|-------|
    | Root Directory | `tarea_final14/backend` |
-   | Build Command | `npm install` |
-   | Start Command | `npm start` |
-   | Variables de entorno | `DATABASE_URL`, `JWT_SECRET` (clave larga nueva), `JWT_EXPIRA=2h`, `ADMIN_USUARIO`, `ADMIN_PASSWORD` (contraseña nueva) |
+   | Build / Start | `npm install` / `npm start` |
+   | Plan / Región | Free / Virginia |
+   | Variables | `DATABASE_URL` y `ADMIN_PASSWORD` (se ingresan), `JWT_SECRET` (generada), `JWT_EXPIRA=2h`, `ADMIN_USUARIO=admin` |
 
    `PORT` no se define: Render la asigna y `server.js` ya la lee. Al terminar, `https://<servicio>.onrender.com/api/health` debe responder `{"status":"ok"}`.
 
-3. **Front-end (Netlify):** *Add new site > Import from Git*, con **Base directory** `tarea_final14/frontend` (el resto lo toma de `netlify.toml`) y la variable `VITE_API_URL=https://<servicio>.onrender.com`, sin `/api` al final. Vite inserta esta variable al construir, así que si se cambia hay que volver a desplegar.
+3. **Datos de demostración:** desde la PC, con la cadena de Neon:
+
+   ```powershell
+   cd tarea_final14/backend
+   $env:DATABASE_URL="postgresql://...?sslmode=require"
+   npm run datos-demo
+   ```
+
+   Crea 12 placas, 8 conductores y el usuario `operador` (contraseña `Operador2026`, o la de `DEMO_OPERADOR_PASSWORD`).
+
+4. **Front-end (Netlify):** *Add new site > Import from Git*, con **Base directory** `tarea_final14/frontend` (el resto lo toma de `netlify.toml`) y la variable `VITE_API_URL=https://<servicio>.onrender.com`, sin `/api` al final. Vite inserta esta variable al construir, así que si se cambia hay que volver a desplegar.
 
 ### Consideraciones
 
 - El plan gratuito de Render apaga el servidor tras 15 minutos sin uso; la primera petición después tarda alrededor de 50 segundos.
 - Los bloqueos de edición y la lista de usuarios en línea viven en memoria (funciones stateful), así que se reinician cuando Render reinicia el servidor. Los datos guardados en PostgreSQL no se pierden.
+
+---
+
+## Si algo falla o se desconecta: cómo volver a conectarlo
+
+Primero hay que ubicar **qué capa** falló. Se revisa en este orden, del back-end hacia el front-end:
+
+| # | Comprobación | Si responde bien | Si falla |
+|---|--------------|------------------|----------|
+| 1 | Abrir `https://<servicio>.onrender.com/api/health` | Responde `{"status":"ok"}`: back-end y base de datos funcionan | Ver **Back-end (Render)** |
+| 2 | Abrir la URL de Netlify | Aparece el login | Ver **Front-end (Netlify)** |
+| 3 | Iniciar sesión | Entra a Inicio | Ver **Conexión entre front-end y back-end** |
+
+### Back-end (Render)
+
+| Síntoma | Causa | Qué hacer |
+|---------|-------|-----------|
+| `/api/health` tarda casi un minuto en responder | El plan gratuito apaga el servidor tras 15 minutos sin uso | Esperar unos 50 segundos: se enciende solo. Antes de presentar, abrir `/api/health` para dejarlo encendido |
+| Error 502 o "Service unavailable" | El servidor se detuvo o está reiniciando | En Render: **Manual Deploy > Restart service**. Esperar a que el estado vuelva a **Live** |
+| En **Logs**: `Falta JWT_SECRET en .env` | Faltan las variables de entorno | **Environment**: comprobar que existan `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRA`, `ADMIN_USUARIO` y `ADMIN_PASSWORD`. Luego **Save, rebuild, and deploy** |
+| En **Logs**: `ECONNREFUSED` | No existe `DATABASE_URL`, así que el back-end intenta conectarse a `localhost` | Agregar `DATABASE_URL` en **Environment** |
+| En **Logs**: `ENOTFOUND` | La cadena de conexión está mal escrita (por ejemplo, quedó un texto de ejemplo) | Volver a copiar la cadena desde Neon (**Connect**) y pegarla en `DATABASE_URL` |
+| En **Logs**: `password authentication failed` | Se cambió la contraseña en Neon | Copiar la nueva cadena desde Neon y actualizar `DATABASE_URL` en Render |
+| Se subieron cambios a GitHub y no se ven | El despliegue automático falló o no se ejecutó | **Manual Deploy > Deploy latest commit** |
+| Sigue fallando sin motivo claro | Caché de una instalación anterior | **Manual Deploy > Clear build cache & deploy** |
+
+### Base de datos (Neon)
+
+| Síntoma | Causa | Qué hacer |
+|---------|-------|-----------|
+| La primera consulta tarda unos segundos | Neon suspende la base de datos tras unos minutos sin uso | Nada: se reanuda sola con la primera conexión |
+| Errores de conexión aunque la cadena es correcta | El proyecto está suspendido o se agotó la cuota gratuita del mes | Entrar a https://console.neon.tech, abrir el proyecto y revisar su estado. Si fue eliminado, crear otro y actualizar `DATABASE_URL` en Render |
+| Las tablas están vacías | Se creó un proyecto nuevo o se borraron los datos | Volver a cargar los datos de demostración (ver abajo) |
+
+Volver a cargar los datos de demostración (desde `tarea_final14/backend`). Se puede repetir sin duplicar nada:
+
+```powershell
+$env:DATABASE_URL="<cadena de Neon con ?sslmode=verify-full>"
+npm run datos-demo
+Remove-Item Env:DATABASE_URL
+```
+
+### Front-end (Netlify)
+
+| Síntoma | Causa | Qué hacer |
+|---------|-------|-----------|
+| "Page not found" al recargar en `/placas` | Falta `_redirects` en el sitio publicado | Comprobar que exista `frontend/public/_redirects` en GitHub y volver a desplegar: **Deploys > Trigger deploy > Deploy site** |
+| El despliegue falla con "Base directory does not exist" | La carpeta base está mal escrita | **Site configuration > Build & deploy**: Base directory `tarea_final14/frontend` |
+| Se cambió `VITE_API_URL` y no tiene efecto | Vite inserta la variable al construir | **Deploys > Trigger deploy > Clear cache and deploy site** |
+
+### Conexión entre front-end y back-end
+
+| Síntoma | Causa | Qué hacer |
+|---------|-------|-----------|
+| El login muestra un error de red | Render está apagado, o `VITE_API_URL` es incorrecta | Abrir `/api/health` y esperar a que responda. Si responde y el error sigue, abrir F12 > **Console**: si aparece `localhost:3000`, falta `VITE_API_URL` en Netlify |
+| El indicador "En línea" se pone en rojo | Se cortó el WebSocket (Render se reinició o se perdió internet) | Socket.IO se reconecta solo en unos segundos. Si no, recargar la página con F5 |
+| Vuelve al login con "Tu sesión expiró" | El JWT venció (dura `JWT_EXPIRA`, 2 horas) | Iniciar sesión de nuevo. Es el comportamiento esperado |
+| "Usuario o contraseña incorrectos" con `admin` | El admin se creó con otra contraseña: solo se crea la primera vez que arranca el servidor | Usar la contraseña que tenía `ADMIN_PASSWORD` en ese primer arranque (o la del `.env` local si se ejecutó `datos-demo` antes que Render) |
+| Un registro aparece "En edición" para siempre | El servidor se reinició mientras alguien editaba | Recargar la página: los bloqueos viven en memoria y se liberan al reconectarse |
+
+### Ejecución local (plan B)
+
+Si no hay internet o los servicios en la nube fallan, la aplicación se ejecuta en la PC:
+
+1. **Encender PostgreSQL:** tecla Windows, escribir `services.msc`, buscar el servicio `postgresql-x64-...` y pulsar **Iniciar**, si no está en "En ejecución".
+2. **Back-end** (terminal 1):
+   ```powershell
+   cd D:\TCS\tarea_final14\backend
+   npm run dev
+   ```
+   Debe mostrar `Backend + WebSockets escuchando en http://localhost:3000`.
+3. **Front-end** (terminal 2):
+   ```powershell
+   cd D:\TCS\tarea_final14\frontend
+   npm run dev
+   ```
+4. Abrir http://localhost:5173.
+
+| Síntoma local | Qué hacer |
+|---------------|-----------|
+| `npm error ENOENT ... package.json` | La terminal está en la carpeta equivocada: hacer `cd` a `tarea_final14\backend` o `tarea_final14\frontend` |
+| `ECONNREFUSED 127.0.0.1:5432` | PostgreSQL está apagado: iniciarlo en `services.msc` |
+| `EADDRINUSE :::3000` | Ya hay un back-end abierto en otra terminal: cerrarla con Ctrl + C |
+| `Base de datos: DATABASE_URL (nube)` al ejecutar en local | Quedó definida la variable de Neon en esa terminal: `Remove-Item Env:DATABASE_URL` |
+| Las tablas locales están vacías | `npm run datos-demo` en `tarea_final14\backend` |
 
 ---
 

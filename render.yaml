@@ -1,0 +1,25 @@
+# Blueprint de Render para el back-end de tarea_final14.
+# En Render: New > Blueprint > elegir este repositorio. Render crea el servicio con esta configuración
+# y solo pide los valores marcados con "sync: false" (DATABASE_URL y ADMIN_PASSWORD).
+services:
+  - type: web
+    name: katwil-backend
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: tarea_final14/backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRA
+        value: 2h
+      - key: ADMIN_USUARIO
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
