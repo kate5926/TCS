@@ -2,11 +2,12 @@ import { io } from 'socket.io-client';
 import { onMounted, onUnmounted, reactive } from 'vue';
 import { sesion } from './sesion';
 import i18n from '../i18n';
+import { URL_BACKEND } from './config';
 
 // Una sola conexion WebSocket para toda la aplicacion, abierta con el
 // backend (mismo puerto que la API REST). Ya no se conecta sola: se abre
 // al iniciar sesion, porque el servidor exige el JWT para aceptarla.
-export const socket = io('http://localhost:3000', {
+export const socket = io(URL_BACKEND, {
   autoConnect: false,
   // Se evalua en cada conexion y reconexion: siempre envia el token vigente.
   auth: (cb) => cb({ token: sesion.token, idioma: i18n.global.locale.value }),

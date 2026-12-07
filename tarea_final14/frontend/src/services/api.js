@@ -2,9 +2,10 @@ import axios from 'axios';
 import { socket } from './socket';
 import { sesion } from './sesion';
 import i18n from '../i18n';
+import { URL_BACKEND } from './config';
 
 // Cliente de los servicios REST del backend.
-const api = axios.create({ baseURL: 'http://localhost:3000/api', timeout: 15000 });
+const api = axios.create({ baseURL: `${URL_BACKEND}/api`, timeout: 15000 });
 
 api.interceptors.request.use((config) => {
   // JWT: se envia en cada peticion en el header Authorization.

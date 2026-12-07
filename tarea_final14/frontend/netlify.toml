@@ -1,0 +1,6 @@
+# Configuracion de Netlify. En el panel de Netlify solo hay que indicar:
+#   Base directory: tarea_final14/frontend
+#   Variable de entorno VITE_API_URL con la URL del back-end
+[build]
+  command = "npm run build"
+  publish = "dist"

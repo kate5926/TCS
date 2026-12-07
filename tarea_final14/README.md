@@ -400,8 +400,9 @@ Archivos nuevos (**N**) y modificados (**M**) respecto al parcial:
 ```
 tarea_final14/
 ├── backend/
-│   ├── .env.example                      M  JWT_SECRET, JWT_EXPIRA, ADMIN_USUARIO, ADMIN_PASSWORD
+│   ├── .env.example                      M  JWT_SECRET, JWT_EXPIRA, ADMIN_USUARIO, ADMIN_PASSWORD, DATABASE_URL
 │   ├── server.js                         M  rutas /api/auth, admin inicial, 404 y 400 en JSON
+│   ├── config/db.js                      M  DATABASE_URL con SSL para el despliegue
 │   ├── config/jwt.js                     N
 │   ├── middleware/autenticacion.js       N  autenticar (JWT) y autorizar (rol)
 │   ├── models/Usuario.js                 N
@@ -419,12 +420,16 @@ tarea_final14/
 │   ├── realtime/socket.js                M  verificación del JWT al conectarse
 │   └── i18n/mensajes.js                  M  mensajes de autenticación
 └── frontend/
+    ├── .env.example                      N  VITE_API_URL
+    ├── netlify.toml                      N  build para Netlify
+    ├── public/_redirects                 N  rutas de Vue en Netlify
     ├── public/placas-ejemplo.csv         N
     ├── public/placas-50000.csv           N
     └── src/
         ├── main.js                       M  restaura la sesión al recargar
         ├── router.js                     M  /login, /importar y guardia de navegación
         ├── App.vue                       M  usuario, rol y cerrar sesión
+        ├── services/config.js            N  URL del back-end (VITE_API_URL)
         ├── services/sesion.js            N
         ├── services/auth.js              N
         ├── services/api.js               M  Authorization: Bearer, 401, nuevos servicios
@@ -482,6 +487,59 @@ Requisitos: Node.js y PostgreSQL con una base de datos llamada `katwil` (o la qu
 | Llamadas asíncronas (con límite) | Importar `placas-ejemplo.csv` y presionar **Registrar 18 placas**: la barra avanza y muestra creadas y rechazadas |
 | Stateful con nombres | Con admin y un operador en dos navegadores, el admin presiona Editar: el operador ve "En edición por admin" |
 | Internacionalización | Cambiar a English e iniciar sesión con una contraseña incorrecta: "Incorrect username or password" |
+
+---
+
+## Despliegue
+
+La aplicación se puede publicar en internet con tres servicios gratuitos, cada uno para una capa:
+
+| Capa | Servicio | Motivo |
+|------|----------|--------|
+| Datos (PostgreSQL) | **Neon** | Base de datos PostgreSQL gratuita que no caduca |
+| Lógica de negocio (Express + Socket.IO) | **Render** (Web Service) | Mantiene el servidor encendido, necesario para los WebSockets |
+| Presentación (Vue) | **Netlify** | Publica los archivos estáticos que genera `npm run build` |
+
+```mermaid
+flowchart LR
+    U["Navegador"] -->|"HTML, CSS, JS"| N["Netlify<br/>front-end"]
+    U -->|"REST + JWT<br/>WebSocket + JWT"| R["Render<br/>back-end"]
+    R -->|"SQL sobre SSL"| DB[("Neon<br/>PostgreSQL")]
+```
+
+### Cambios para poder desplegar
+
+| Archivo | Cambio |
+|---------|--------|
+| `frontend/src/services/config.js` | Nuevo. La URL del back-end se lee de la variable `VITE_API_URL`; si no existe, se usa `http://localhost:3000` |
+| `frontend/src/services/api.js` y `socket.js` | Usan esa URL en lugar de `localhost` fijo |
+| `frontend/public/_redirects` | Netlify responde `index.html` en cualquier ruta, así recargar en `/placas` no da 404 (el router usa `createWebHistory`) |
+| `frontend/netlify.toml` | Comando de build (`npm run build`) y carpeta a publicar (`dist`) |
+| `backend/config/db.js` | Acepta `DATABASE_URL` (cadena de conexión del proveedor) con SSL activado. Sin esa variable se usan las `DB_*` locales como antes |
+
+En desarrollo no cambia nada: sin variables nuevas, todo sigue usando `localhost`.
+
+### Pasos
+
+1. **Base de datos (Neon):** crear un proyecto y copiar la cadena de conexión (`postgresql://...?sslmode=require`). Las tablas y el usuario admin los crea el back-end al iniciar.
+
+2. **Back-end (Render):** *New > Web Service*, conectar el repositorio y configurar:
+
+   | Campo | Valor |
+   |-------|-------|
+   | Root Directory | `tarea_final14/backend` |
+   | Build Command | `npm install` |
+   | Start Command | `npm start` |
+   | Variables de entorno | `DATABASE_URL`, `JWT_SECRET` (clave larga nueva), `JWT_EXPIRA=2h`, `ADMIN_USUARIO`, `ADMIN_PASSWORD` (contraseña nueva) |
+
+   `PORT` no se define: Render la asigna y `server.js` ya la lee. Al terminar, `https://<servicio>.onrender.com/api/health` debe responder `{"status":"ok"}`.
+
+3. **Front-end (Netlify):** *Add new site > Import from Git*, con **Base directory** `tarea_final14/frontend` (el resto lo toma de `netlify.toml`) y la variable `VITE_API_URL=https://<servicio>.onrender.com`, sin `/api` al final. Vite inserta esta variable al construir, así que si se cambia hay que volver a desplegar.
+
+### Consideraciones
+
+- El plan gratuito de Render apaga el servidor tras 15 minutos sin uso; la primera petición después tarda alrededor de 50 segundos.
+- Los bloqueos de edición y la lista de usuarios en línea viven en memoria (funciones stateful), así que se reinician cuando Render reinicia el servidor. Los datos guardados en PostgreSQL no se pierden.
 
 ---
 
