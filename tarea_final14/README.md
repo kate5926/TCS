@@ -2,6 +2,8 @@
 
 Versión final de la aplicación **Registro de Placas y Conductores**, construida sobre una **arquitectura n-capas**. Parte del avance presentado en el parcial ([tarea 08](../tarea08/)) y agrega las tecnologías pedidas para el proyecto final.
 
+> El informe técnico detallado, con la ubicación de cada tecnología en el código, fragmentos, diagramas y capturas, está en [FINAL_EXPLICACION_KATHE.md](FINAL_EXPLICACION_KATHE.md) (versión PDF: [FINAL_EXPLICACION_KATHE.pdf](FINAL_EXPLICACION_KATHE.pdf); versión LaTeX: [informe-latex/](informe-latex/)).
+
 | Requisito | Entrega | Dónde se explica |
 |-----------|---------|------------------|
 | Arquitectura n-capas | Parcial y final | [Sección 1](#1-arquitectura-n-capas) |

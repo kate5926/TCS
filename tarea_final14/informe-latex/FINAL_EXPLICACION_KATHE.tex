@@ -1,0 +1,1466 @@
+% =====================================================================
+%  FINAL_EXPLICACION_KATHE
+%  Informe técnico del proyecto final: Registro de Flota
+%  Compilar con pdflatex (dos veces, para el índice y las referencias).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Idioma y fuentes ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% ---------- Página ----------
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.2cm,right=2.2cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+
+% ---------- Colores ----------
+\usepackage[table]{xcolor}
+\definecolor{azul}{HTML}{12406B}
+\definecolor{azulmedio}{HTML}{1F6AA5}
+\definecolor{fondo}{HTML}{F3F6FA}
+\definecolor{borde}{HTML}{D9E1EA}
+\definecolor{gris}{HTML}{5B6675}
+\definecolor{codigofondo}{HTML}{F6F8FA}
+\definecolor{clave}{HTML}{8A2A4A}
+\definecolor{comentario}{HTML}{6A737D}
+\definecolor{cadena}{HTML}{0B6E4F}
+
+% ---------- Tablas, figuras y enlaces ----------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,color=azul},justification=centering}
+\usepackage{listings}
+\usepackage{hyperref}
+\hypersetup{pdftitle={FINAL_EXPLICACION_KATHE},pdfauthor={Katherine Saico},
+  colorlinks=true,linkcolor=azulmedio,urlcolor=azulmedio}
+\usepackage{url}
+
+% ---------- Encabezados de sección ----------
+\titleformat{\section}{\Large\bfseries\color{azul}}{\thesection.}{0.6em}{}[{\color{azulmedio}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{azulmedio}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{azul}}{}{0em}{}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- Encabezado y pie ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}FINAL\_EXPLICACION\_KATHE}
+\fancyhead[R]{\small\color{gris}Registro de Flota}
+\fancyfoot[C]{\small\color{gris}Página \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Rutas de archivos y código en línea ----------
+\DeclareUrlCommand\ruta{\def\UrlFont{\ttfamily\small\color{azulmedio}}}
+\DeclareUrlCommand\codigo{\def\UrlFont{\ttfamily\small\color{clave}}}
+
+% ---------- Celdas de encabezado de tabla ----------
+\newcommand{\enc}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\filaenc}{\rowcolor{azul}}
+\renewcommand{\arraystretch}{1.35}
+
+% ---------- Listados de código ----------
+\lstdefinelanguage{JavaScript}{
+  keywords={async,await,break,case,catch,const,continue,default,delete,do,else,export,
+    false,finally,for,function,if,import,in,instanceof,let,new,null,of,return,switch,
+    this,throw,true,try,typeof,undefined,var,void,while,from,require},
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`,
+  sensitive=true
+}
+\lstdefinelanguage{Texto}{
+  sensitive=false
+}
+\lstdefinelanguage{JSON}{
+  morestring=[b]",
+  sensitive=true
+}
+\lstset{
+  language=JavaScript,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{clave}\bfseries,
+  commentstyle=\color{comentario}\itshape,
+  stringstyle=\color{cadena},
+  backgroundcolor=\color{codigofondo},
+  frame=leftline,
+  framerule=3pt,
+  rulecolor=\color{azulmedio},
+  xleftmargin=8pt,
+  framexleftmargin=6pt,
+  framesep=6pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  postbreak=\mbox{\textcolor{gris}{$\hookrightarrow$}\space},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  upquote=true,
+  literate=
+    {á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ü}{{\"u}}1 {Ü}{{\"U}}1 {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ã}{{\~a}}1
+    {·}{{\textperiodcentered}}1
+}
+
+% Figura con ancho y alto máximos
+\newcommand{\figura}[4][0.62]{%
+  \begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth,height=#1\textheight,keepaspectratio]{figuras/#2}
+    \caption{#3}
+    \label{#4}
+  \end{figure}}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------- Portada --------------------------------
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{2.5cm}
+  \noindent\colorbox{azul}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{1.4cm}
+      \hspace{0.8cm}\parbox{\dimexpr\linewidth-1.6cm\relax}{%
+        \color{white}
+        {\small\bfseries PROYECTO FINAL \textperiodcentered{} INFORME TÉCNICO}\par\vspace{0.5cm}
+        {\fontsize{26}{30}\selectfont\bfseries FINAL\_EXPLICACION\_KATHE}\par\vspace{0.4cm}
+        {\large Registro de Flota: placas y conductores}\par\vspace{0.1cm}
+        {\large Aplicación web n-capas con Vue 3, Node.js y PostgreSQL}
+      }
+      \vspace{1.4cm}
+    }}
+
+  \vspace{2cm}
+  {\color{azul}\bfseries Tecnologías explicadas en este informe}\par\vspace{0.3cm}
+  \begin{tabularx}{\linewidth}{XXX}
+    \rowcolor{fondo} Arquitectura n-capas & Funciones stateful y stateless & Internacionalización \\
+    Validación front-end y back-end & WebSockets & Servicios REST \\
+    \rowcolor{fondo} JWT (JSON Web Token) & Web Workers & Llamadas asíncronas \\
+  \end{tabularx}
+
+  \vfill
+  {\color{azul}\rule{\linewidth}{1.2pt}}\par
+  \begin{tabular}{@{}ll}
+    \textbf{Autora:} & Katherine Saico \\
+    \textbf{Tarea:} & \ruta{tarea_final14} \\
+    \textbf{Repositorio:} & \url{https://github.com/kate5926/TCS} \\
+    \textbf{Fecha:} & Diciembre de 2026 \\
+  \end{tabular}
+\end{titlepage}
+
+% ---------------------------- Índices --------------------------------
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+
+% =====================================================================
+\section*{Introducción}
+\addcontentsline{toc}{section}{Introducción}
+
+\textbf{Registro de Flota} es una aplicación web para administrar la flota de una empresa de transporte de carga pesada: registra las \textbf{placas} de los vehículos (tractos y carretas) y los \textbf{conductores} (nombre, DNI y licencia). Varias personas pueden usarla al mismo tiempo: cada una inicia sesión con su usuario, ve los cambios de los demás en tiempo real y no puede modificar un registro que otra persona está editando.
+
+El proyecto se construyó en dos etapas:
+
+\begin{table}[H]
+\centering
+\caption{Etapas del proyecto}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{3.2cm}X}
+  \filaenc \enc{Etapa} & \enc{Tecnologías} \\
+  Examen parcial & Arquitectura n-capas, funciones stateful y stateless, internacionalización, validación front-end y back-end, WebSockets \\
+  \rowcolor{fondo} Proyecto final & Servicios REST, JWT, Web Workers y uso de llamadas asíncronas, integrados sobre la base del parcial \\
+\end{tabularx}
+\end{table}
+
+Este informe explica cada tecnología con el mismo esquema:
+
+\begin{enumerate}
+  \item \textbf{Qué es}, en pocas palabras.
+  \item \textbf{Dónde está} en el proyecto: archivos y líneas.
+  \item \textbf{Cómo funciona}: fragmentos del código real que la implementan y diagramas.
+  \item \textbf{Evidencia}: capturas de la aplicación en funcionamiento.
+\end{enumerate}
+
+Todas las rutas de archivos son relativas a la carpeta \ruta{tarea_final14/} del repositorio.
+
+\subsection*{Tecnologías utilizadas}
+
+\begin{table}[H]
+\centering
+\caption{Tecnologías por capa}
+\begin{tabularx}{\linewidth}{p{4.6cm}X}
+  \filaenc \enc{Capa} & \enc{Tecnologías} \\
+  Presentación (front-end) & Vue 3, Vite, vue-router, vue-i18n, axios, socket.io-client, Web Workers \\
+  \rowcolor{fondo} Lógica de negocio (back-end) & Node.js, Express, Socket.IO, jsonwebtoken, bcryptjs \\
+  Acceso a datos & Sequelize (ORM) \\
+  \rowcolor{fondo} Base de datos & PostgreSQL \\
+  Servicio externo & Open-Meteo (clima) \\
+  \rowcolor{fondo} Publicación en internet & Netlify (front-end), Render (back-end), Neon (PostgreSQL) \\
+\end{tabularx}
+\end{table}
+
+\subsection*{Requisitos y dónde se explican}
+
+\begin{table}[H]
+\centering
+\caption{Requisitos del curso y su ubicación en el proyecto}
+\small
+\begin{tabularx}{\linewidth}{p{4.2cm}p{1.3cm}X}
+  \filaenc \enc{Requisito} & \enc{Sección} & \enc{Archivos principales} \\
+  Arquitectura n-capas & \ref{sec:ncapas} & \ruta{backend/routes}, \ruta{controllers}, \ruta{services}, \ruta{repositories}, \ruta{models} \\
+  \rowcolor{fondo} Funciones stateful y stateless & \ref{sec:estado} & \ruta{bloqueoService.js}, \ruta{usuariosEnLineaService.js}, \ruta{validacionesService.js} \\
+  Internacionalización & \ref{sec:i18n} & \ruta{frontend/src/i18n/}, \ruta{backend/i18n/mensajes.js}, \ruta{middleware/idioma.js} \\
+  \rowcolor{fondo} Validación front-end y back-end & \ref{sec:validacion} & \ruta{frontend/src/utils/validaciones.js}, \ruta{backend/services/validacionesService.js} \\
+  WebSockets & \ref{sec:websockets} & \ruta{backend/realtime/socket.js}, \ruta{frontend/src/services/socket.js} \\
+  \rowcolor{fondo} Servicios REST & \ref{sec:rest} & \ruta{backend/routes/}, \ruta{backend/controllers/}, \ruta{frontend/src/services/api.js} \\
+  JWT & \ref{sec:jwt} & \ruta{authService.js}, \ruta{middleware/autenticacion.js}, \ruta{frontend/src/services/auth.js} \\
+  \rowcolor{fondo} Web Workers & \ref{sec:workers} & \ruta{frontend/src/workers/importarPlacas.worker.js}, \ruta{views/ImportarView.vue} \\
+  Llamadas asíncronas & \ref{sec:asincronas} & \ruta{views/InicioView.vue}, \ruta{utils/asincrono.js}, \ruta{views/ImportarView.vue} \\
+\end{tabularx}
+\end{table}
+
+\subsection*{Usuarios de la aplicación}
+
+\begin{table}[H]
+\centering
+\caption{Roles de usuario}
+\begin{tabularx}{\linewidth}{p{5cm}p{3cm}X}
+  \filaenc \enc{Usuario} & \enc{Rol} & \enc{Qué puede hacer} \\
+  \codigo{admin} & Administrador & Registrar, editar y \textbf{eliminar} \\
+  \rowcolor{fondo} \codigo{operador} (y las cuentas nuevas) & Operador & Registrar y editar; \textbf{no puede eliminar} \\
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section*{Vista general de la aplicación}
+\addcontentsline{toc}{section}{Vista general de la aplicación}
+
+\textbf{Inicio de sesión.} Nadie puede entrar sin una cuenta. El selector de idioma está disponible desde esta pantalla.
+
+\figura[0.45]{1-login.png}{Pantalla de inicio de sesión}{fig:login}
+
+\textbf{Panel de inicio.} Muestra los totales, cuántos usuarios están conectados y el panel de llamadas asíncronas.
+
+\figura[0.5]{2-inicio-llamadas-asincronas.png}{Panel de inicio}{fig:inicio}
+
+\textbf{Registro de placas (administrador).} El listado con los botones de editar y eliminar. Arriba se ve ``En línea: 2'' y el usuario que inició sesión con su rol.
+
+\figura[0.5]{9-placas-admin.png}{Registro de placas visto por el administrador}{fig:placas}
+
+% =====================================================================
+\clearpage
+\section{Arquitectura n-capas}
+\label{sec:ncapas}
+
+\subsection*{Qué es}
+
+Una \textbf{arquitectura n-capas} divide la aplicación en niveles, y cada uno tiene una sola responsabilidad. Cada capa solo se comunica con la capa vecina. Así, un cambio en una capa (por ejemplo, cambiar de base de datos) no obliga a reescribir las demás.
+
+\subsection{Capas de la aplicación}
+
+\figura[0.62]{d01-capas.png}{Capas de la aplicación y cómo se comunican}{fig:d-capas}
+
+\begin{table}[H]
+\centering
+\caption{Responsabilidad de cada capa}
+\small
+\begin{tabularx}{\linewidth}{p{3.4cm}p{5.2cm}X}
+  \filaenc \enc{Capa} & \enc{Carpeta} & \enc{Responsabilidad} \\
+  Presentación & \ruta{frontend/src/views/}, \ruta{frontend/src/components/} & Pantallas e interacción con el usuario \\
+  \rowcolor{fondo} Presentación (clientes) & \ruta{frontend/src/services/} & Comunicación con el back-end (REST y WebSocket) y sesión \\
+  Negocio: middleware & \ruta{backend/middleware/} & Detectar el idioma, verificar el JWT y el rol antes del controlador \\
+  \rowcolor{fondo} Negocio: rutas & \ruta{backend/routes/} & Definir cada servicio REST (método y URL) \\
+  Negocio: controladores & \ruta{backend/controllers/} & Recibir la petición HTTP, llamar al servicio y responder con el código de estado \\
+  \rowcolor{fondo} Negocio: servicios & \ruta{backend/services/} & Reglas: validar, evitar duplicados, verificar bloqueos, firmar tokens \\
+  Datos: repositorios & \ruta{backend/repositories/} & Consultas a la base de datos \\
+  \rowcolor{fondo} Datos: modelos & \ruta{backend/models/} & Definición de las tablas \codigo{placas}, \codigo{conductores} y \codigo{usuarios} \\
+  Datos & PostgreSQL & Guardar la información \\
+\end{tabularx}
+\end{table}
+
+\subsection{Recorrido de una petición por las capas}
+\label{sec:recorrido}
+
+Cuando el usuario registra la placa \codigo{DEM-001}, la petición atraviesa todas las capas en orden:
+
+\figura[0.45]{d02-recorrido-peticion.png}{Recorrido de una petición POST por todas las capas}{fig:d-recorrido}
+
+El código de cada capa, en ese mismo orden:
+
+\textbf{Ruta} (\ruta{backend/routes/placaRoutes.js:8-14}): solo define qué URL atiende qué función.
+
+\begin{lstlisting}
+router.use('/placas', autenticar);
+
+router.get('/placas', c.listar);             // 200 lista
+router.get('/placas/:id', c.obtener);        // 200 uno · 404
+router.post('/placas', c.crear);             // 201 creado · 400 · 409
+router.put('/placas/:id', c.actualizar);     // 200 actualizado · 400 · 404 · 409 · 423
+router.delete('/placas/:id', autorizar('admin'), c.eliminar); // 204 · 403 · 404 · 423
+\end{lstlisting}
+
+\textbf{Controlador} (\ruta{backend/controllers/placaController.js:10-16}): recibe la petición, llama al servicio y responde. No contiene reglas de negocio.
+
+\begin{lstlisting}
+async function crear(req, res) {
+  try {
+    const dato = await service.crear(req.body);
+    notificarCambio(EVENTO, 'creado', dato, socketOrigen(req));
+    res.status(201).json(dato);
+  } catch (e) { responderError(req, res, e); }
+}
+\end{lstlisting}
+
+\textbf{Servicio} (\ruta{backend/services/placaService.js:18-26}): aplica las reglas (validar, normalizar, evitar duplicados).
+
+\begin{lstlisting}
+async function crear(data) {
+  validar(data);
+  const datos = prepararDatos(data);
+
+  const placa = await conControlDeDuplicado(
+    () => repo.crear(datos), 'PLACA_DUPLICADA', { placa: datos.placa },
+  );
+  return placa;
+}
+\end{lstlisting}
+
+\textbf{Repositorio} (\ruta{backend/repositories/placaRepository.js}): el único lugar que habla con la base de datos.
+
+\begin{lstlisting}
+const { Placa } = require('../models');
+
+const crear = (data) => Placa.create(data);
+const listar = () => Placa.findAll({ order: [['id', 'ASC']] });
+const buscarPorId = (id) => Placa.findByPk(id);
+const actualizar = (id, data) => Placa.update(data, { where: { id } });
+const eliminar = (id) => Placa.destroy({ where: { id } });
+\end{lstlisting}
+
+\textbf{Modelo} (\ruta{backend/models/Placa.js}): define la tabla.
+
+\begin{lstlisting}
+const Placa = sequelize.define('Placa', {
+  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+  placa: { type: DataTypes.STRING(10), allowNull: false, unique: true },
+  categoria: { type: DataTypes.ENUM('tracto', 'carreta'), allowNull: false },
+}, {
+  tableName: 'placas',
+  timestamps: true,
+});
+\end{lstlisting}
+
+\subsection{Las capas también en la publicación}
+
+Al publicar la aplicación en internet, cada capa quedó en un servicio distinto, lo que muestra que las capas son realmente independientes:
+
+\figura[0.25]{d03-publicacion.png}{Cada capa publicada en un servicio distinto}{fig:d-publicacion}
+
+% =====================================================================
+\clearpage
+\section{Funciones stateful y stateless}
+\label{sec:estado}
+
+\subsection*{Qué es}
+
+\begin{table}[H]
+\centering
+\caption{Diferencia entre funciones stateless y stateful}
+\begin{tabularx}{\linewidth}{p{3cm}XX}
+  \filaenc & \enc{Stateless (sin estado)} & \enc{Stateful (con estado)} \\
+  \textbf{Definición} & El resultado depende solo de los datos que recibe; no recuerda nada entre llamadas & Guarda información entre una llamada y otra, y su respuesta depende de ella \\
+  \rowcolor{fondo} \textbf{Ejemplo} & ``¿\codigo{ABC-123} es una placa válida?'' siempre responde lo mismo & ``¿Alguien está editando la placa 5?'' depende de lo que pasó antes \\
+  \textbf{En esta aplicación} & Las validaciones & El bloqueo de edición y los usuarios en línea \\
+\end{tabularx}
+\end{table}
+
+\subsection{Funciones stateless: validaciones}
+\label{sec:stateless}
+
+\textbf{Dónde:} \ruta{backend/services/validacionesService.js}.
+
+Cada función recibe un valor y devuelve \codigo{true} o \codigo{false}. No guarda nada y no depende de llamadas anteriores:
+
+\begin{lstlisting}
+//  Funciones stateless - validaciones
+
+// Placas
+function validarFormatoPlaca(placa) {
+  const patron = /^[A-Z]{3}-?\d{3}$/i;
+  return patron.test((placa || '').trim());
+}
+
+// DNI peruano: exactamente 8 digitos numericos.
+function validarDNI(dni) {
+  const patron = /^\d{8}$/;
+  return patron.test((dni || '').trim());
+}
+
+// Contrasena: minimo 8 caracteres, con al menos una letra y un numero.
+function validarPassword(password) {
+  const patron = /^(?=.*[A-Za-z])(?=.*\d).{8,64}$/;
+  return patron.test(password || '');
+}
+
+// Normaliza la placa si "abc123" y "ABC-123" se guardan igual y no se registran dos veces.
+function normalizarPlaca(placa) {
+  const limpia = (placa || '').trim().toUpperCase().replace('-', '');
+  return `${limpia.slice(0, 3)}-${limpia.slice(3)}`;
+}
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Funciones de validación stateless}
+\begin{tabularx}{\linewidth}{p{5cm}X}
+  \filaenc \enc{Función} & \enc{Regla} \\
+  \codigo{validarFormatoPlaca} & 3 letras, guion opcional y 3 dígitos \\
+  \rowcolor{fondo} \codigo{validarDNI} & 8 dígitos \\
+  \codigo{validarNombre} & Solo letras (con tildes y ñ) y un espacio entre palabras \\
+  \rowcolor{fondo} \codigo{validarLicencia} & 1 letra y 8 dígitos \\
+  \codigo{validarUsuario} & De 4 a 20 letras, números o guion bajo \\
+  \rowcolor{fondo} \codigo{validarPassword} & Mínimo 8 caracteres, con letras y números \\
+  \codigo{normalizarPlaca} & Convierte \codigo{abc123} en \codigo{ABC-123} \\
+\end{tabularx}
+\end{table}
+
+Los \textbf{servicios REST} también son stateless: gracias al JWT, el servidor no guarda sesiones (ver la sección~\ref{sec:jwt}).
+
+\subsection{Stateful 1: bloqueo de edición}
+\label{sec:bloqueo}
+
+\textbf{Dónde:} \ruta{backend/services/bloqueoService.js}.
+
+El servidor recuerda \textbf{qué registro está editando cada usuario}. Ese estado vive en un \codigo{Map} en la memoria del servidor:
+
+\begin{lstlisting}
+/**
+ * STATEFUL 1: que registro esta editando cada usuario.
+ * Se guarda en la memoria del servidor: modulo:id -> { socketId, usuario }.
+ */
+const bloqueos = new Map();
+
+const clave = (modulo, id) => `${modulo}:${id}`;
+
+// Intenta reservar el registro. Falla si ya lo tiene otra conexion.
+function bloquear(modulo, id, socketId, usuario = '') {
+  const actual = bloqueos.get(clave(modulo, id));
+  if (actual && actual.socketId !== socketId) return false;
+  bloqueos.set(clave(modulo, id), { socketId, usuario });
+  return true;
+}
+
+// Cuando un usuario cierra la pagina se liberan todos sus registros.
+function liberarTodos(socketId) {
+  for (const [k, dueno] of bloqueos) {
+    if (dueno.socketId === socketId) bloqueos.delete(k);
+  }
+}
+\end{lstlisting}
+
+El estado se usa en dos lugares:
+
+\begin{enumerate}
+  \item \textbf{En la interfaz}: los demás usuarios ven la fila en amarillo con ``En edición por admin'' (lo reciben por WebSocket, sección~\ref{sec:websockets}).
+  \item \textbf{En la API REST}: aunque alguien intente modificar el registro sin pasar por la interfaz, el servicio lo impide con el código \codigo{423 Locked}, en \ruta{backend/services/placaService.js:46-50}:
+\end{enumerate}
+
+\begin{lstlisting}
+// No se puede modificar un registro que otro usuario esta editando.
+function verificarBloqueo(id, socketId) {
+  if (bloqueoService.bloqueadoPorOtro('placas', Number(id), socketId)) {
+    throw errorNegocio(423, 'REGISTRO_BLOQUEADO');
+  }
+}
+\end{lstlisting}
+
+\figura[0.5]{d04-bloqueo.png}{Secuencia del bloqueo de edición entre dos usuarios}{fig:d-bloqueo}
+
+\textbf{Evidencia.} El administrador abre la edición de \codigo{TRK-101}:
+
+\figura[0.45]{10-admin-editando.png}{El administrador editando una placa}{fig:admin-editando}
+
+Al mismo tiempo, en la ventana del operador, la fila queda bloqueada con el nombre de quien la edita. Además, el operador no tiene el botón de eliminar, porque su rol no lo permite:
+
+\figura[0.5]{7-bloqueo-con-nombre.png}{Bloqueo visto por el operador}{fig:bloqueo-operador}
+
+\subsection{Stateful 2: usuarios en línea}
+
+\textbf{Dónde:} \ruta{backend/services/usuariosEnLineaService.js}.
+
+El servidor recuerda \textbf{las conexiones abiertas} y el usuario de cada una:
+
+\begin{lstlisting}
+/**
+ * STATEFUL 2: usuarios en linea.
+ * Guarda en la memoria del servidor las conexiones WebSocket abiertas y
+ * el usuario (del JWT) de cada una: socketId -> usuario.
+ */
+const conectados = new Map();
+
+function registrarConexion(socketId, usuario) {
+  conectados.set(socketId, usuario);
+}
+
+function registrarDesconexion(socketId) {
+  conectados.delete(socketId);
+}
+
+// Usuarios distintos conectados (uno puede tener varias ventanas).
+function listarUsuarios() {
+  return [...new Set(conectados.values())].sort();
+}
+\end{lstlisting}
+
+Se ve en la barra superior (``En línea: 2'') y en la tarjeta ``Usuarios en línea'' del panel de inicio (figura~\ref{fig:inicio}).
+
+% =====================================================================
+\clearpage
+\section{Internacionalización}
+\label{sec:i18n}
+
+\subsection*{Qué es}
+
+La \textbf{internacionalización (i18n)} permite que la aplicación se use en varios idiomas sin cambiar el código: los textos se guardan en archivos de traducción y se elige el idioma en tiempo de ejecución. Esta aplicación está en \textbf{español, inglés y portugués}, tanto en la interfaz como en los mensajes de error que envía el servidor.
+
+\subsection{Cómo funciona}
+
+\figura[0.2]{d05-i18n.png}{Flujo del idioma desde el selector hasta la respuesta del servidor}{fig:d-i18n}
+
+\subsection{En el front-end}
+
+\textbf{Dónde:} \ruta{frontend/src/i18n/}: \ruta{index.js}, \ruta{es.json}, \ruta{en.json} y \ruta{pt.json}.
+
+\ruta{frontend/src/i18n/index.js} configura vue-i18n y elige el idioma inicial:
+
+\begin{lstlisting}
+// Prioridad: parametro de URL (?lang=en) > ultimo idioma elegido > 'es'.
+function detectarIdiomaInicial() {
+  const params = new URLSearchParams(window.location.search);
+  const candidatos = [params.get('lang'), leerIdiomaGuardado()];
+  return candidatos.find((lang) => IDIOMAS_SOPORTADOS.includes(lang)) || 'es';
+}
+
+const i18n = createI18n({
+  legacy: false, // necesario para usar useI18n() con <script setup>
+  locale: detectarIdiomaInicial(),
+  fallbackLocale: 'es',
+  messages: { es, en, pt },
+});
+\end{lstlisting}
+
+Los textos están en archivos JSON con las mismas claves en cada idioma. Por ejemplo, la clave \codigo{validacion.placa} en \ruta{es.json:80} y en \ruta{en.json:80}:
+
+\begin{lstlisting}[language=JSON]
+"placa": "La placa debe ser 3 letras + 3 dígitos (ej. ABC-123)"
+"placa": "The plate must be 3 letters + 3 digits (e.g. ABC-123)"
+\end{lstlisting}
+
+En las vistas nunca se escribe el texto directamente, sino su clave: \codigo{{{ t('placas.listado') }}}. Al cambiar de idioma con el selector, se ejecuta \codigo{cambiarIdioma} (\ruta{App.vue:76-80}), y toda la interfaz cambia sin recargar:
+
+\begin{lstlisting}
+function cambiarIdioma(lang) {
+  locale.value = lang;
+  guardarIdioma(lang);
+  router.replace({ query: { ...route.query, lang } });
+}
+\end{lstlisting}
+
+\subsection{En el back-end}
+
+El servidor también responde en el idioma del usuario. El front-end envía el idioma en cada petición (\ruta{api.js:17}):
+
+\begin{lstlisting}
+config.headers['Accept-Language'] = i18n.global.locale.value;
+\end{lstlisting}
+
+El middleware \ruta{backend/middleware/idioma.js} lee esa cabecera:
+
+\begin{lstlisting}
+function detectarIdioma(req, res, next) {
+  const cabecera = req.headers['accept-language'] || '';
+  const preferidos = cabecera.split(',').map((parte) => parte.trim().slice(0, 2).toLowerCase());
+  req.idioma = preferidos.find((lang) => IDIOMAS.includes(lang)) || 'es';
+  next();
+}
+\end{lstlisting}
+
+Los servicios no escriben mensajes: lanzan un \textbf{código} (por ejemplo \codigo{PLACA_DUPLICADA}). El diccionario \ruta{backend/i18n/mensajes.js} tiene ese código en los tres idiomas (líneas 11, 38 y 65):
+
+\begin{lstlisting}
+es: { PLACA_DUPLICADA: 'Ya existe una placa registrada con el número {placa}', ... },
+en: { PLACA_DUPLICADA: 'A plate with number {placa} is already registered', ... },
+pt: { PLACA_DUPLICADA: 'Já existe uma placa cadastrada com o número {placa}', ... },
+\end{lstlisting}
+
+La función \codigo{traducir} (\ruta{mensajes.js:91-95}) elige el texto y reemplaza los datos variables:
+
+\begin{lstlisting}
+function traducir(idioma, codigo, params = {}) {
+  const diccionario = MENSAJES[idioma] || MENSAJES.es;
+  const texto = diccionario[codigo] || MENSAJES.es[codigo] || codigo;
+  return texto.replace(/\{(\w+)\}/g, (_, clave) => params[clave] ?? `{${clave}}`);
+}
+\end{lstlisting}
+
+Y \ruta{backend/controllers/responderError.js} la usa en todas las respuestas de error:
+
+\begin{lstlisting}
+function responderError(req, res, e) {
+  const codigo = e.codigo || 'ERROR_INTERNO';
+  if (!e.codigo) console.error(e);
+  res.status(e.status || 500).json({
+    codigo,
+    error: traducir(req.idioma, codigo, e.params),
+  });
+}
+\end{lstlisting}
+
+\textbf{Evidencia.} Con la interfaz en inglés, al registrar una placa repetida, tanto los textos de la pantalla como el error que devuelve el servidor (\codigo{409}) aparecen en inglés:
+
+\figura[0.45]{13-i18n-ingles-error-backend.png}{Interfaz y error del servidor en inglés}{fig:i18n-ingles}
+
+% =====================================================================
+\clearpage
+\section{Validación front-end y back-end}
+\label{sec:validacion}
+
+\subsection*{Qué es}
+
+Los datos se validan \textbf{dos veces}:
+
+\begin{table}[H]
+\centering
+\caption{Validación en el front-end y en el back-end}
+\begin{tabularx}{\linewidth}{p{2.4cm}XX}
+  \filaenc & \enc{Front-end} & \enc{Back-end} \\
+  \textbf{Cuándo} & Mientras el usuario escribe & Cuando llega la petición al servidor \\
+  \rowcolor{fondo} \textbf{Para qué} & Dar respuesta inmediata y no enviar peticiones inútiles & \textbf{Seguridad}: una petición puede llegar sin pasar por el formulario (Postman, curl, otro programa) \\
+  \textbf{Si falla} & El campo se pone en rojo y el botón se desactiva & El servidor responde \codigo{400 Bad Request} con el motivo \\
+\end{tabularx}
+\end{table}
+
+Las dos capas usan \textbf{las mismas reglas} (las mismas expresiones regulares), así que nunca se contradicen.
+
+\subsection{En el front-end}
+
+\textbf{Dónde:} \ruta{frontend/src/utils/validaciones.js}.
+
+\begin{lstlisting}
+export const PATRONES = {
+  // Solo letras (incluye tildes y ñ) separadas por un espacio simple.
+  nombre: /^[A-Za-zÁÉÍÓÚÜáéíóúüÑñ]+( [A-Za-zÁÉÍÓÚÜáéíóúüÑñ]+)*$/,
+  // DNI peruano: exactamente 8 digitos.
+  dni: /^\d{8}$/,
+  // Licencia de conducir peruana: 1 letra + 8 digitos (ej. Q12345678).
+  licencia: /^[A-Z]\d{8}$/i,
+  // Placa: 3 letras + guion opcional + 3 digitos (ej. ABC-123).
+  placa: /^[A-Z]{3}-?\d{3}$/i,
+  // Usuario: de 4 a 20 letras, numeros o guion bajo.
+  usuario: /^[A-Za-z0-9_]{4,20}$/,
+  // Contrasena: minimo 8 caracteres, con al menos una letra y un numero.
+  password: /^(?=.*[A-Za-z])(?=.*\d).{8,64}$/,
+};
+
+export function validarCampo(campo, valor) {
+  const texto = (valor || '').trim();
+  if (!texto) return 'validacion.requerido';
+  if (!PATRONES[campo].test(texto)) return `validacion.${campo}`;
+  return '';
+}
+\end{lstlisting}
+
+Los formularios recalculan los errores cada vez que cambia un campo, con una propiedad \codigo{computed} (\ruta{PlacasView.vue:132-135}):
+
+\begin{lstlisting}
+// La placa se valida con regex; la categoria solo debe estar seleccionada.
+const errores = computed(() => ({
+  placa: validarCampo('placa', form.value.placa),
+  categoria: form.value.categoria ? '' : 'validacion.categoria',
+}));
+\end{lstlisting}
+
+El error devuelto es una \textbf{clave de traducción} (\codigo{validacion.placa}), así que el mensaje aparece en el idioma elegido.
+
+\textbf{Evidencia.} En el formulario de placas, \codigo{AB-12} no cumple el formato: el campo se marca en rojo y el botón queda desactivado:
+
+\figura[0.45]{11-validacion-front-placa.png}{Validación front-end en el formulario de placas}{fig:validacion-placa}
+
+En el registro de usuarios se validan los tres campos a la vez:
+
+\figura[0.45]{6-registro-validacion.png}{Validación front-end en el registro de usuarios}{fig:validacion-registro}
+
+\subsection{En el back-end}
+
+\textbf{Dónde:} \ruta{backend/services/validacionesService.js} (las reglas, sección~\ref{sec:stateless}) y cada servicio que las aplica. Por ejemplo, \ruta{backend/services/placaService.js:8-12}:
+
+\begin{lstlisting}
+// Validacion back-end: se repite aunque el front-end ya valide, porque una
+// peticion HTTP puede llegar sin pasar por el formulario.
+function validar({ placa, categoria }) {
+  if (!placa || !categoria) throw errorNegocio(400, 'PLACA_REQUERIDA');
+  if (!validarFormatoPlaca(placa)) throw errorNegocio(400, 'PLACA_INVALIDA');
+  if (!['tracto', 'carreta'].includes(categoria)) throw errorNegocio(400, 'CATEGORIA_INVALIDA');
+}
+\end{lstlisting}
+
+El servidor también detecta lo que el front-end no puede saber, como una placa o un DNI repetidos (\codigo{409}).
+
+\textbf{Evidencia.} Peticiones enviadas directamente a la API, sin pasar por el formulario: \codigo{AB-12} responde \codigo{400 PLACA_INVALIDA} y \codigo{TRK-101} (repetida) responde \codigo{409 PLACA_DUPLICADA}. La captura completa está en la figura~\ref{fig:api-rest}.
+
+\subsection{La misma validación en el Web Worker}
+
+El Web Worker que valida archivos CSV importa \textbf{las mismas reglas} del front-end (\ruta{importarPlacas.worker.js:5}), así que un archivo se valida igual que el formulario:
+
+\begin{lstlisting}
+import { PATRONES, normalizarPlaca } from '../utils/validaciones.js';
+\end{lstlisting}
+
+% =====================================================================
+\clearpage
+\section{WebSockets}
+\label{sec:websockets}
+
+\subsection*{Qué es}
+
+En HTTP, el navegador \textbf{pregunta} y el servidor \textbf{responde}; el servidor no puede avisar nada por su cuenta. Un \textbf{WebSocket} mantiene una \textbf{conexión abierta todo el tiempo} entre el navegador y el servidor, así el servidor puede \textbf{enviar mensajes en el momento en que algo cambia}. Se usó la librería \textbf{Socket.IO}, que además se reconecta sola si la conexión se corta.
+
+\begin{table}[H]
+\centering
+\caption{HTTP frente a WebSocket}
+\begin{tabularx}{\linewidth}{p{3.2cm}XX}
+  \filaenc & \enc{HTTP (API REST)} & \enc{WebSocket} \\
+  \textbf{Conexión} & Se abre y se cierra en cada petición & Queda abierta \\
+  \rowcolor{fondo} \textbf{Quién inicia} & Siempre el navegador & Cualquiera de los dos \\
+  \textbf{Uso en la aplicación} & Registrar, editar, eliminar, listar & Avisar cambios, usuarios en línea y bloqueos de edición \\
+\end{tabularx}
+\end{table}
+
+\subsection{Qué se transmite en tiempo real}
+
+\begin{table}[H]
+\centering
+\caption{Eventos de tiempo real}
+\small
+\begin{tabularx}{\linewidth}{p{4.6cm}p{3.2cm}X}
+  \filaenc \enc{Evento} & \enc{Dirección} & \enc{Para qué} \\
+  \codigo{placas:cambio}, \codigo{conductores:cambio} & Servidor a navegadores & Otro usuario creó, editó o eliminó un registro: la tabla se recarga y aparece un aviso \\
+  \rowcolor{fondo} \codigo{usuarios:conectados} & Servidor a navegadores & Cantidad y nombres de los usuarios en línea \\
+  \codigo{edicion:bloquear}, \codigo{edicion:liberar} & Navegador a servidor & Reservar o soltar un registro para editarlo \\
+  \rowcolor{fondo} \codigo{edicion:bloqueos} & Servidor a navegadores & Lista de registros que se están editando \\
+\end{tabularx}
+\end{table}
+
+\subsection{En el back-end}
+
+\textbf{Dónde:} \ruta{backend/realtime/socket.js}. Socket.IO comparte el mismo servidor HTTP que Express.
+
+Al conectarse, se registra el usuario en línea y se escuchan los eventos de bloqueo (\ruta{socket.js:39-66}):
+
+\begin{lstlisting}
+io.on('connection', (socket) => {
+  const { usuario } = socket.data.usuario;
+  usuariosEnLinea.registrarConexion(socket.id, usuario);
+  avisarConectados();
+  socket.emit('edicion:bloqueos', bloqueoService.listar());
+
+  // El navegador pide editar un registro; se le responde si pudo o no.
+  socket.on('edicion:bloquear', ({ modulo, id } = {}, responder) => {
+    if (!MODULOS.includes(modulo) || typeof responder !== 'function') return;
+    const ok = bloqueoService.bloquear(modulo, Number(id), socket.id, usuario);
+    responder({ ok });
+    if (ok) avisarBloqueos();
+  });
+
+  // Si cierra la pagina, se liberan sus registros.
+  socket.on('disconnect', () => {
+    usuariosEnLinea.registrarDesconexion(socket.id);
+    bloqueoService.liberarTodos(socket.id);
+    avisarBloqueos();
+    avisarConectados();
+  });
+});
+\end{lstlisting}
+
+Cuando un controlador REST cambia un dato, avisa a \textbf{todos los demás} navegadores (\ruta{socket.js:76-81}). Al navegador que hizo el cambio no se le avisa, porque ya actualizó su propia tabla:
+
+\begin{lstlisting}
+function notificarCambio(evento, accion, dato, socketOrigen) {
+  if (!io) return;
+  const mensaje = { accion, dato };
+  if (socketOrigen) io.except(socketOrigen).emit(evento, mensaje);
+  else io.emit(evento, mensaje);
+}
+\end{lstlisting}
+
+\subsection{En el front-end}
+
+\textbf{Dónde:} \ruta{frontend/src/services/socket.js}. Hay una sola conexión para toda la aplicación, y envía el JWT al conectarse (\ruta{socket.js:10-14}):
+
+\begin{lstlisting}
+export const socket = io(URL_BACKEND, {
+  autoConnect: false,
+  // Se evalua en cada conexion y reconexion: siempre envia el token vigente.
+  auth: (cb) => cb({ token: sesion.token, idioma: i18n.global.locale.value }),
+});
+\end{lstlisting}
+
+Las vistas se suscriben a los eventos con \codigo{useTiempoReal}. La tabla de placas se recarga sola cuando otro usuario la cambia (\ruta{PlacasView.vue:225}):
+
+\begin{lstlisting}
+useTiempoReal('placas:cambio', cargar);
+\end{lstlisting}
+
+Y el componente \ruta{frontend/src/components/Notificaciones.vue} muestra el aviso en cualquier pantalla:
+
+\begin{lstlisting}
+useTiempoReal('placas:cambio', ({ accion, dato }) => {
+  mostrar(accion, t(`tiempoReal.placa.${accion}`, { placa: dato.placa }));
+});
+\end{lstlisting}
+
+\figura[0.42]{d06-websocket.png}{Un cambio por REST se avisa a los demás por WebSocket}{fig:d-websocket}
+
+\textbf{Evidencia.} El administrador registró \codigo{DEM-001}. En la ventana del operador, la tabla pasó a 13 registros sin recargar y apareció el aviso en la esquina inferior derecha:
+
+\figura[0.5]{12-tiempo-real-aviso.png}{Aviso en tiempo real en la ventana del operador}{fig:tiempo-real}
+
+% =====================================================================
+\clearpage
+\section{Servicios REST}
+\label{sec:rest}
+
+\subsection*{Qué es}
+
+\textbf{REST} es un estilo para diseñar servicios web:
+
+\begin{itemize}
+  \item Cada dato es un \textbf{recurso} con su propia URL: \codigo{/api/placas}, \codigo{/api/placas/5}.
+  \item El \textbf{método HTTP} indica la acción: \codigo{GET} leer, \codigo{POST} crear, \codigo{PUT} actualizar, \codigo{DELETE} eliminar.
+  \item El servidor responde en \textbf{JSON} y usa los \textbf{códigos de estado HTTP} para indicar el resultado.
+  \item Es \textbf{sin estado}: cada petición lleva todo lo necesario para atenderla, incluido el token.
+\end{itemize}
+
+\subsection{Servicios de la aplicación}
+
+\begin{table}[H]
+\centering
+\caption{Servicios REST de la aplicación}
+\small
+\begin{tabularx}{\linewidth}{p{1.7cm}p{4cm}p{2.2cm}p{2.9cm}X}
+  \filaenc \enc{Método} & \enc{URL} & \enc{Requiere} & \enc{Respuesta correcta} & \enc{Errores} \\
+  \codigo{POST} & \codigo{/api/auth/registro} & -- & \codigo{201} token y usuario & 400, 409 \\
+  \rowcolor{fondo} \codigo{POST} & \codigo{/api/auth/login} & -- & \codigo{200} token y usuario & 400, 401 \\
+  \codigo{GET} & \codigo{/api/auth/perfil} & JWT & \codigo{200} usuario & 401 \\
+  \rowcolor{fondo} \codigo{GET} & \codigo{/api/placas} & JWT & \codigo{200} lista & 401 \\
+  \codigo{GET} & \codigo{/api/placas/:id} & JWT & \codigo{200} una placa & 401, 404 \\
+  \rowcolor{fondo} \codigo{POST} & \codigo{/api/placas} & JWT & \codigo{201} creada & 400, 401, 409 \\
+  \codigo{PUT} & \codigo{/api/placas/:id} & JWT & \codigo{200} actualizada & 400, 401, 404, 409, 423 \\
+  \rowcolor{fondo} \codigo{DELETE} & \codigo{/api/placas/:id} & JWT y rol admin & \codigo{204} sin contenido & 401, 403, 404, 423 \\
+  Los cuatro & \codigo{/api/conductores[/:id]} & Igual que placas & Igual que placas & Igual que placas \\
+  \rowcolor{fondo} \codigo{GET} & \codigo{/api/health} & -- & \codigo{200} estado & -- \\
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Códigos de estado HTTP usados}
+\begin{tabularx}{\linewidth}{p{4.2cm}X}
+  \filaenc \enc{Código} & \enc{Significado en la aplicación} \\
+  \codigo{200 OK} & Lectura o actualización correcta \\
+  \rowcolor{fondo} \codigo{201 Created} & Registro o usuario creado \\
+  \codigo{204 No Content} & Registro eliminado \\
+  \rowcolor{fondo} \codigo{400 Bad Request} & Datos con formato incorrecto o JSON mal formado \\
+  \codigo{401 Unauthorized} & Falta el token, es inválido o venció \\
+  \rowcolor{fondo} \codigo{403 Forbidden} & El rol no tiene permiso \\
+  \codigo{404 Not Found} & El registro o la ruta no existe \\
+  \rowcolor{fondo} \codigo{409 Conflict} & Placa, DNI o usuario repetido \\
+  \codigo{423 Locked} & Otro usuario está editando el registro \\
+\end{tabularx}
+\end{table}
+
+\subsection{Dónde está}
+
+\textbf{Registro de las rutas} (\ruta{backend/server.js:25-35}). Toda URL bajo \codigo{/api} que no exista responde \codigo{404} en JSON, y un cuerpo que no es JSON válido responde \codigo{400}:
+
+\begin{lstlisting}
+// Servicios REST
+app.use('/api', authRoutes);       // /api/auth/...  (login, registro, perfil)
+app.use('/api', placaRoutes);      // /api/placas      (protegido con JWT)
+app.use('/api', conductorRoutes);  // /api/conductores (protegido con JWT)
+
+// Cualquier otra ruta de la API responde 404 en JSON.
+app.use('/api', (req, res) => responderError(req, res, errorNegocio(404, 'RUTA_NO_EXISTE')));
+
+// Cuerpo JSON mal formado -> 400 en vez de una pagina de error HTML.
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') return responderError(req, res, errorNegocio(400, 'JSON_INVALIDO'));
+  return responderError(req, res, err);
+});
+\end{lstlisting}
+
+\textbf{Rutas por recurso}: \ruta{backend/routes/placaRoutes.js}, \ruta{conductorRoutes.js} y \ruta{authRoutes.js} (el código está en la sección~\ref{sec:recorrido}).
+
+\textbf{Códigos de estado}: en los controladores, \codigo{201} al crear (\ruta{placaController.js:14}) y \codigo{204} al eliminar (\ruta{placaController.js:42}):
+
+\begin{lstlisting}
+async function eliminar(req, res) {
+  try {
+    await service.eliminar(req.params.id, socketOrigen(req));
+    notificarCambio(EVENTO, 'eliminado', { id: Number(req.params.id) }, socketOrigen(req));
+    res.status(204).send();
+  } catch (e) { responderError(req, res, e); }
+}
+\end{lstlisting}
+
+\textbf{Cliente de la API} (\ruta{frontend/src/services/api.js:40-57}): las vistas nunca escriben URLs; usan estas funciones:
+
+\begin{lstlisting}
+export default {
+  // Autenticacion (publicas)
+  login: (datos) => api.post('/auth/login', datos),
+  registro: (datos) => api.post('/auth/registro', datos),
+  perfil: () => api.get('/auth/perfil'),
+
+  // Recurso /placas (protegido con JWT)
+  listarPlacas: () => api.get('/placas'),
+  obtenerPlaca: (id) => api.get(`/placas/${id}`),
+  crearPlaca: (data, opciones) => api.post('/placas', data, opciones),
+  actualizarPlaca: (id, data) => api.put(`/placas/${id}`, data),
+  eliminarPlaca: (id) => api.delete(`/placas/${id}`),
+  ...
+};
+\end{lstlisting}
+
+\textbf{Evidencia.} Peticiones reales enviadas a la API, con su código de estado y la respuesta JSON. Se ven el \codigo{401} sin token, el login que devuelve el JWT, la lectura (\codigo{200}), el recurso inexistente (\codigo{404}), la validación back-end (\codigo{400}), el duplicado (\codigo{409}), el mismo error en inglés y el operador que intenta eliminar (\codigo{403}):
+
+\figura[0.62]{15-api-rest-jwt.png}{Peticiones reales a la API REST}{fig:api-rest}
+
+% =====================================================================
+\clearpage
+\section{JWT (JSON Web Token)}
+\label{sec:jwt}
+
+\subsection*{Qué es}
+
+Un \textbf{JWT} es un texto firmado que el servidor entrega al iniciar sesión. Tiene tres partes separadas por puntos: \textbf{encabezado}, \textbf{contenido} (quién es el usuario y su rol) y \textbf{firma}. El navegador lo envía en cada petición, y el servidor verifica la firma con su clave secreta (\codigo{JWT_SECRET}).
+
+\begin{itemize}
+  \item Si alguien modifica el contenido (por ejemplo, cambia \codigo{operador} por \codigo{admin}), la firma deja de coincidir y el servidor responde \codigo{401}.
+  \item El token \textbf{vence} (en esta aplicación, a las 2 horas).
+  \item El servidor \textbf{no guarda sesiones}: solo verifica la firma. Por eso la API REST es stateless.
+\end{itemize}
+
+\textbf{Evidencia.} El contenido real del token del administrador, decodificado:
+
+\figura[0.4]{16-jwt-contenido.png}{Contenido del JWT decodificado}{fig:jwt-contenido}
+
+\subsection{Flujo completo}
+
+\figura[0.5]{d07-jwt.png}{Inicio de sesión y uso del token en una petición protegida}{fig:d-jwt}
+
+\subsection{En el back-end}
+
+\textbf{Crear el token} (\ruta{backend/services/authService.js:17-23}). El contenido lleva lo necesario para identificar al usuario sin consultar la base de datos en cada petición:
+
+\begin{lstlisting}
+function firmarToken(u) {
+  return jwt.sign(
+    { sub: String(u.id), usuario: u.usuario, nombre: u.nombre, rol: u.rol },
+    secreto,
+    { expiresIn: expira },
+  );
+}
+\end{lstlisting}
+
+\textbf{Login} (\ruta{authService.js:51-58}). La contraseña nunca se guarda en texto plano: se compara con su hash bcrypt:
+
+\begin{lstlisting}
+async function login({ usuario, password } = {}) {
+  if (!usuario || !password) throw errorNegocio(400, 'LOGIN_REQUERIDO');
+  const encontrado = await repo.buscarPorUsuario(usuario.trim().toLowerCase());
+  // Mismo mensaje si no existe el usuario o si la contrasena esta mal,
+  // para no revelar que nombres de usuario existen.
+  const ok = encontrado && await bcrypt.compare(password, encontrado.password_hash);
+  if (!ok) throw errorNegocio(401, 'CREDENCIALES_INVALIDAS');
+  return respuestaSesion(encontrado);
+}
+\end{lstlisting}
+
+\textbf{Verificar el token} (\ruta{authService.js:69-77}):
+
+\begin{lstlisting}
+function verificarToken(token) {
+  if (!token) throw errorNegocio(401, 'TOKEN_REQUERIDO');
+  try {
+    return jwt.verify(token, secreto);
+  } catch (e) {
+    if (e.name === 'TokenExpiredError') throw errorNegocio(401, 'TOKEN_EXPIRADO');
+    throw errorNegocio(401, 'TOKEN_INVALIDO');
+  }
+}
+\end{lstlisting}
+
+\textbf{Proteger las rutas} (\ruta{backend/middleware/autenticacion.js}). \codigo{autenticar} exige el token; \codigo{autorizar} revisa el rol que viene dentro del token:
+
+\begin{lstlisting}
+// Protege una ruta: exige el header  Authorization: Bearer <token>.
+function autenticar(req, res, next) {
+  const [tipo, token] = (req.headers.authorization || '').split(' ');
+  try {
+    req.usuario = verificarToken(tipo === 'Bearer' ? token : null);
+    next();
+  } catch (e) {
+    responderError(req, res, e);
+  }
+}
+
+// Autorizacion por rol, leido del propio token (no se consulta la base de datos).
+function autorizar(...roles) {
+  return (req, res, next) => {
+    if (roles.includes(req.usuario?.rol)) return next();
+    responderError(req, res, errorNegocio(403, 'SIN_PERMISO'));
+  };
+}
+\end{lstlisting}
+
+Se aplican en las rutas: todas las de placas exigen token, y eliminar exige además el rol admin (\ruta{placaRoutes.js:8} y \ruta{placaRoutes.js:14}).
+
+\textbf{Proteger los WebSockets} (\ruta{backend/realtime/socket.js:19-29}). Sin un token válido, se rechaza la conexión en tiempo real:
+
+\begin{lstlisting}
+io.use((socket, next) => {
+  const { token, idioma } = socket.handshake.auth || {};
+  try {
+    socket.data.usuario = verificarToken(token);
+    next();
+  } catch (e) {
+    const err = new Error(traducir(idioma, e.codigo));
+    err.data = { codigo: e.codigo };
+    next(err);
+  }
+});
+\end{lstlisting}
+
+\subsection{En el front-end}
+
+\begin{table}[H]
+\centering
+\caption{Archivos del front-end que manejan el JWT}
+\small
+\begin{tabularx}{\linewidth}{p{6.2cm}X}
+  \filaenc \enc{Archivo} & \enc{Qué hace} \\
+  \ruta{frontend/src/services/sesion.js} & Guarda el token, el usuario y la fecha de vencimiento en \codigo{localStorage} \\
+  \rowcolor{fondo} \ruta{frontend/src/services/api.js:12} & Envía el token en \textbf{cada} petición \\
+  \ruta{frontend/src/services/api.js:30} & Si el servidor responde \codigo{401} por el token, cierra la sesión \\
+  \rowcolor{fondo} \ruta{frontend/src/services/auth.js:8-14} & Cierra la sesión sola cuando llega la hora de vencimiento \\
+  \ruta{frontend/src/router.js:34-42} & Sin token vigente, solo se puede ver \codigo{/login} \\
+\end{tabularx}
+\end{table}
+
+\begin{lstlisting}
+// api.js: JWT en cada peticion
+api.interceptors.request.use((config) => {
+  if (sesion.token) config.headers.Authorization = `Bearer ${sesion.token}`;
+  ...
+});
+
+// router.js: guardia de navegacion
+router.beforeEach((to) => {
+  if (to.meta.publica) {
+    return to.name === 'login' && autenticado() ? { name: 'inicio' } : true;
+  }
+  if (!autenticado()) {
+    return { name: 'login', query: { destino: to.fullPath } };
+  }
+  return true;
+});
+
+// auth.js: cierre automatico al vencer
+function programarExpiracion() {
+  clearTimeout(temporizador);
+  const restante = sesion.expira - Date.now();
+  if (restante > 0) {
+    temporizador = setTimeout(() => cerrarSesion('TOKEN_EXPIRADO'), Math.min(restante, 2 ** 31 - 1));
+  }
+}
+\end{lstlisting}
+
+\textbf{Evidencia:}
+
+\begin{itemize}
+  \item Sin token, la API responde \codigo{401}, y con el token del operador, eliminar responde \codigo{403} (figura~\ref{fig:api-rest}).
+  \item El operador no ve el botón de eliminar (figura~\ref{fig:bloqueo-operador}).
+  \item Cuando el token vence, la aplicación vuelve sola al login con el aviso. Para esta captura, el servidor se configuró con un vencimiento de 15 segundos:
+\end{itemize}
+
+\figura[0.42]{8-token-expirado.png}{Sesión cerrada automáticamente al vencer el token}{fig:token-expirado}
+
+% =====================================================================
+\clearpage
+\section{Web Workers}
+\label{sec:workers}
+
+\subsection*{Qué es}
+
+JavaScript en el navegador se ejecuta en \textbf{un solo hilo}, el \textbf{hilo principal}, que también dibuja la página y atiende los clics. Si ese hilo hace una tarea pesada, la página \textbf{se congela}. Un \textbf{Web Worker} ejecuta código en \textbf{otro hilo}, en segundo plano. El worker \textbf{no puede tocar la página} (no tiene acceso al DOM): se comunica con el hilo principal solo por \textbf{mensajes} (\codigo{postMessage} y \codigo{onmessage}).
+
+En la aplicación, el worker se usa en \textbf{Importar placas}: lee y valida archivos CSV de hasta 50\,000 filas sin congelar la página.
+
+\subsection{Cómo funciona}
+
+\figura[0.55]{d08-web-worker.png}{Mensajes entre el hilo principal y el Web Worker}{fig:d-worker}
+
+\subsection{Dónde está}
+
+\textbf{El worker} (\ruta{frontend/src/workers/importarPlacas.worker.js}). Recibe el archivo, lo lee, valida cada fila, avisa el progreso y devuelve el resultado (líneas 41-79):
+
+\begin{lstlisting}
+self.onmessage = async ({ data }) => {
+  const inicio = performance.now();
+  try {
+    // 1. Leer el archivo (tambien dentro del worker).
+    const texto = await data.archivo.text();
+    const lineas = texto.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+    if (!lineas.length) throw new Error('importar.errorVacio');
+
+    // 2. Detectar el separador y si la primera fila es el encabezado.
+    const separador = lineas[0].includes(';') ? ';' : ',';
+    const tieneEncabezado = /placa/i.test(lineas[0]);
+    const datos = tieneEncabezado ? lineas.slice(1) : lineas;
+
+    // 3. Validar cada fila.
+    ...
+    datos.forEach((linea, i) => {
+      const columnas = separar(linea, separador);
+      const fila = { numero: ..., ...revisarFila(columnas, vistas, existentes) };
+      resumen[fila.estado]++;
+      filas.push(fila);
+      if ((i + 1) % AVISAR_CADA === 0) {
+        self.postMessage({ tipo: 'progreso', procesadas: i + 1, total: datos.length });
+      }
+    });
+
+    self.postMessage({
+      tipo: 'resultado',
+      filas,
+      resumen,
+      milisegundos: Math.round(performance.now() - inicio),
+    });
+  } catch (e) {
+    self.postMessage({ tipo: 'error', clave: ... });
+  }
+};
+\end{lstlisting}
+
+Cada fila se clasifica como \textbf{válida}, \textbf{con error}, \textbf{repetida} en el archivo o \textbf{ya registrada} en la base de datos (líneas 26-39):
+
+\begin{lstlisting}
+function revisarFila(columnas, vistas, existentes) {
+  const [placaOriginal = '', categoriaOriginal = ''] = columnas;
+  const categoria = categoriaOriginal.toLowerCase();
+
+  if (!placaOriginal) return { estado: 'invalida', motivo: 'validacion.requerido' };
+  if (!PATRONES.placa.test(placaOriginal)) return { estado: 'invalida', motivo: 'validacion.placa' };
+  if (!CATEGORIAS.includes(categoria)) return { estado: 'invalida', motivo: 'validacion.categoria' };
+
+  const placa = normalizarPlaca(placaOriginal);
+  if (existentes.has(placa)) return { estado: 'existe', placa, categoria, motivo: 'importar.motivo.existe' };
+  if (vistas.has(placa)) return { estado: 'repetida', placa, categoria, motivo: 'importar.motivo.repetida' };
+  vistas.add(placa);
+  return { estado: 'valida', placa, categoria };
+}
+\end{lstlisting}
+
+\textbf{El hilo principal}: \ruta{frontend/src/views/ImportarView.vue:166-186} crea el worker y recibe sus mensajes, y en la línea 221 le envía el archivo:
+
+\begin{lstlisting}
+function crearWorker() {
+  worker?.terminate();
+  // Vite empaqueta el worker como modulo (puede usar import).
+  worker = new Worker(new URL('../workers/importarPlacas.worker.js', import.meta.url), { type: 'module' });
+  worker.onmessage = ({ data }) => {
+    if (data.tipo === 'progreso') {
+      progresoWorker.procesadas = data.procesadas;
+      progresoWorker.total = data.total;
+    } else if (data.tipo === 'resultado') {
+      resultado.value = data;
+      terminarProceso();
+    } else if (data.tipo === 'error') {
+      errorArchivo.value = t(data.clave);
+      terminarProceso();
+    }
+  };
+}
+
+// El File se envia al worker; la lectura y validacion ocurren alla.
+worker.postMessage({ archivo: file, existentes: data.map((p) => p.placa) });
+\end{lstlisting}
+
+Mientras el worker trabaja, un reloj se actualiza en cada cuadro con \codigo{requestAnimationFrame} (línea 195). Si la página se congelara, ese número dejaría de avanzar.
+
+\textbf{Evidencia.} Mientras el worker valida \codigo{placas-50000.csv} (48\,000 de 50\,000 filas), la página sigue activa:
+
+\figura[0.45]{14-worker-procesando.png}{El worker procesando 50\,000 filas sin congelar la página}{fig:worker-procesando}
+
+Resultado: 50\,000 filas validadas en el worker en poco más de 100 ms, clasificadas en válidas, con errores y repetidas:
+
+\figura[0.5]{5-importar-archivo-grande.png}{Resultado de la validación del archivo grande}{fig:archivo-grande}
+
+Con el archivo de ejemplo se ve cada motivo de rechazo:
+
+\figura[0.5]{3-importar-validacion-worker.png}{Validación del archivo de ejemplo con los motivos de rechazo}{fig:archivo-ejemplo}
+
+% =====================================================================
+\clearpage
+\section{Uso de llamadas asíncronas}
+\label{sec:asincronas}
+
+\subsection*{Qué es}
+
+Una \textbf{llamada asíncrona} pide algo que tarda (al servidor, a un servicio externo, a la base de datos) \textbf{sin bloquear} el programa mientras llega la respuesta. En JavaScript se escribe con \textbf{promesas} y \codigo{async/await}. La aplicación usa tres técnicas distintas:
+
+\begin{table}[H]
+\centering
+\caption{Técnicas de llamadas asíncronas usadas}
+\small
+\begin{tabularx}{\linewidth}{p{3.8cm}p{6cm}X}
+  \filaenc \enc{Técnica} & \enc{Dónde} & \enc{Para qué} \\
+  \codigo{async/await} básico & En todo el proyecto, por ejemplo \ruta{auth.js:23} y \ruta{PlacasView.vue:159} & Esperar una respuesta sin congelar la página \\
+  \rowcolor{fondo} \textbf{En paralelo} con \codigo{Promise.allSettled} & \ruta{InicioView.vue:105-130} & Cargar 4 servicios a la vez \\
+  \textbf{Con límite} de peticiones simultáneas & \ruta{utils/asincrono.js} y \ruta{ImportarView.vue:256-292} & Registrar muchas placas sin saturar el servidor \\
+\end{tabularx}
+\end{table}
+
+En el back-end, todos los controladores, servicios y repositorios son \codigo{async}, porque las consultas a PostgreSQL tardan.
+
+\subsection{Técnica 1: async/await}
+
+\ruta{frontend/src/services/auth.js:23-27}: el login espera la respuesta del servidor y luego abre la sesión.
+
+\begin{lstlisting}
+// Llamadas asincronas: el componente espera (await) la respuesta del servidor.
+export async function iniciarSesion(credenciales) {
+  const { data } = await api.login(credenciales);
+  abrirSesion(data);
+  return data.usuario;
+}
+\end{lstlisting}
+
+\subsection{Técnica 2: llamadas en paralelo}
+
+El panel de inicio necesita datos de \textbf{cuatro servicios}: placas, conductores, perfil y el clima de Open-Meteo, que es un servicio externo. En lugar de pedirlos uno tras otro, los pide \textbf{todos a la vez} (\ruta{InicioView.vue:99-122}):
+
+\begin{lstlisting}
+// Mide cuanto tarda cada llamada.
+async function medir(peticion) {
+  const inicio = performance.now();
+  const valor = await peticion();
+  return { valor, ms: Math.round(performance.now() - inicio) };
+}
+
+async function cargarPanel() {
+  const definicion = [
+    { nombre: 'placas', ruta: '/api/placas', peticion: api.listarPlacas, ... },
+    { nombre: 'conductores', ruta: '/api/conductores', peticion: api.listarConductores, ... },
+    { nombre: 'perfil', ruta: '/api/auth/perfil', peticion: api.perfil, ... },
+    { nombre: 'clima', ruta: 'open-meteo.com /forecast', peticion: () => obtenerClimaActual(...), ... },
+  ];
+  const inicio = performance.now();
+  const resultados = await Promise.allSettled(definicion.map((d) => medir(d.peticion)));
+  cargaTotalMs.value = Math.round(performance.now() - inicio);
+  ...
+}
+\end{lstlisting}
+
+\figura[0.3]{d09-paralelo.png}{Secuencial frente a paralelo, con los tiempos medidos en la captura}{fig:d-paralelo}
+
+En paralelo, el tiempo total es el de la petición \textbf{más lenta} y no la suma de todas. Se usa \codigo{Promise.allSettled} y no \codigo{Promise.all} porque, si una falla (por ejemplo, el clima sin internet), las otras tres igual se muestran.
+
+\textbf{Evidencia.} En la figura~\ref{fig:inicio}, las 4 peticiones terminaron en 758 ms en total, que es prácticamente el tiempo de la más lenta (el clima, 757 ms). Una tras otra habrían tardado unos 977 ms.
+
+\subsection{Técnica 3: llamadas con límite}
+
+Al importar un CSV, las placas válidas se registran con \codigo{POST /api/placas}, \textbf{una petición por placa}. Enviar cientos a la vez saturaría el servidor, y enviarlas una por una sería lento. La función \codigo{ejecutarConLimite} mantiene \textbf{como máximo 5 peticiones en curso} (\ruta{frontend/src/utils/asincrono.js}):
+
+\begin{lstlisting}
+export async function ejecutarConLimite(tareas, limite, { alAvanzar, senal } = {}) {
+  const resultados = new Array(tareas.length);
+  let siguiente = 0;
+  let hechas = 0;
+
+  async function trabajador() {
+    while (siguiente < tareas.length && !senal?.aborted) {
+      const i = siguiente++;
+      try {
+        resultados[i] = { ok: true, valor: await tareas[i]() };
+      } catch (error) {
+        resultados[i] = { ok: false, error };
+      }
+      hechas++;
+      alAvanzar?.(hechas, tareas.length, resultados[i]);
+    }
+  }
+
+  const cantidad = Math.min(limite, tareas.length);
+  await Promise.all(Array.from({ length: cantidad }, trabajador));
+  return resultados;
+}
+\end{lstlisting}
+
+Se crean 5 ``trabajadores''. Cada uno toma la siguiente placa pendiente, la envía, espera la respuesta y toma otra, así que nunca hay más de 5 peticiones a la vez.
+
+La vista la usa con un \codigo{AbortController}, que permite \textbf{detener} el proceso a mitad de camino, y actualiza la barra de progreso con cada respuesta (\ruta{ImportarView.vue:256-292}):
+
+\begin{lstlisting}
+async function importar() {
+  ...
+  controlador = new AbortController();
+
+  // Cada tarea es una llamada POST /api/placas; se ejecutan de 5 en 5.
+  const tareas = lote.map((f) => () => api.crearPlaca(
+    { placa: f.placa, categoria: f.categoria },
+    { signal: controlador.signal },
+  ));
+
+  await ejecutarConLimite(tareas, PETICIONES_SIMULTANEAS, {
+    senal: controlador.signal,
+    alAvanzar: (hechas, total, r) => {
+      subida.hechas = hechas;
+      if (r.ok) subida.creadas++;
+      else if (r.error.code !== 'ERR_CANCELED') subida.rechazos.push({ ... });
+    },
+  });
+  ...
+}
+
+function detener() {
+  controlador?.abort();
+}
+\end{lstlisting}
+
+\textbf{Evidencia.} Las 18 placas válidas del archivo de ejemplo se registraron en 0,3 segundos, con un máximo de 5 peticiones simultáneas:
+
+\figura[0.5]{4-importar-llamadas-asincronas.png}{Registro de placas con límite de peticiones simultáneas}{fig:importar-limite}
+
+% =====================================================================
+\clearpage
+\section{Cómo trabajan juntas todas las tecnologías}
+\label{sec:integracion}
+
+La función \textbf{Importar placas} usa casi todas las tecnologías del proyecto en un solo flujo:
+
+\figura[0.45]{d10-integracion.png}{Importar placas: todas las tecnologías en un solo flujo}{fig:d-integracion}
+
+\begin{table}[H]
+\centering
+\caption{Tecnología que interviene en cada paso}
+\begin{tabularx}{\linewidth}{Xp{5cm}}
+  \filaenc \enc{Paso} & \enc{Tecnología} \\
+  La petición pasa por ruta, controlador, servicio, repositorio y modelo & Arquitectura n-capas \\
+  \rowcolor{fondo} El archivo se valida sin congelar la página & Web Worker \\
+  Las placas se envían de 5 en 5 con barra de progreso & Llamadas asíncronas \\
+  \rowcolor{fondo} Cada placa se registra con \codigo{POST /api/placas} & Servicio REST \\
+  Cada petición lleva el token y se verifica & JWT \\
+  \rowcolor{fondo} Se validan en el navegador y otra vez en el servidor con las mismas reglas & Validación front-end y back-end \\
+  Las validaciones son stateless; el bloqueo de edición es stateful & Funciones stateful y stateless \\
+  \rowcolor{fondo} Los errores llegan en el idioma del usuario & Internacionalización \\
+  Los demás usuarios ven las placas nuevas al instante & WebSockets \\
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\clearpage
+\section*{Mapa de ubicación de archivos}
+\addcontentsline{toc}{section}{Mapa de ubicación de archivos}
+
+\begin{lstlisting}[language=Texto,basicstyle=\ttfamily\scriptsize,keywordstyle=,stringstyle=,commentstyle=]
+tarea_final14/
+|-- backend/
+|   |-- server.js                        REST: registro de rutas, 404 y 400 en JSON
+|   |-- config/
+|   |   |-- db.js                        Datos: conexion a PostgreSQL (local o DATABASE_URL)
+|   |   `-- jwt.js                       JWT: clave secreta y tiempo de vida
+|   |-- middleware/
+|   |   |-- autenticacion.js             JWT: autenticar (401) y autorizar por rol (403)
+|   |   `-- idioma.js                    i18n: lee Accept-Language
+|   |-- routes/                          REST: placaRoutes, conductorRoutes, authRoutes
+|   |-- controllers/
+|   |   |-- placaController.js           REST: codigos 201 / 204 y aviso por WebSocket
+|   |   |-- conductorController.js
+|   |   |-- authController.js            JWT: login, registro, perfil
+|   |   `-- responderError.js            REST + i18n: errores en JSON traducidos
+|   |-- services/
+|   |   |-- validacionesService.js       Stateless + validacion back-end
+|   |   |-- bloqueoService.js            Stateful 1: bloqueo de edicion
+|   |   |-- usuariosEnLineaService.js    Stateful 2: usuarios en linea
+|   |   |-- authService.js               JWT: firmar, verificar, login con bcrypt
+|   |   |-- placaService.js              Negocio: validar, duplicados, 423
+|   |   `-- conductorService.js
+|   |-- repositories/                    Datos: consultas con Sequelize
+|   |-- models/                          Datos: Placa, Conductor, Usuario
+|   |-- realtime/socket.js               WebSockets: Socket.IO con JWT
+|   |-- i18n/mensajes.js                 i18n: mensajes del servidor en es / en / pt
+|   `-- scripts/datosDemo.js             Datos de demostracion
+`-- frontend/src/
+    |-- main.js, App.vue, router.js      Presentacion; router.js: guardia JWT
+    |-- views/
+    |   |-- LoginView.vue                JWT: login y registro con validacion
+    |   |-- InicioView.vue               Llamadas asincronas en paralelo
+    |   |-- PlacasView.vue               REST + validacion + tiempo real + bloqueo
+    |   |-- ConductoresView.vue
+    |   |-- ImportarView.vue             Web Worker + llamadas asincronas con limite
+    |   `-- ClimaView.vue                Servicio externo Open-Meteo
+    |-- workers/importarPlacas.worker.js Web Worker
+    |-- services/
+    |   |-- api.js                       REST: cliente axios con JWT y Accept-Language
+    |   |-- socket.js                    WebSockets: conexion con JWT
+    |   |-- auth.js                      JWT: iniciar, cerrar y expirar la sesion
+    |   |-- sesion.js                    JWT: token en localStorage
+    |   |-- config.js                    URL del back-end (VITE_API_URL)
+    |   `-- climaService.js              Llamada asincrona a Open-Meteo
+    |-- utils/
+    |   |-- validaciones.js              Validacion front-end (reglas compartidas)
+    |   `-- asincrono.js                 ejecutarConLimite()
+    |-- components/Notificaciones.vue    WebSockets: avisos en tiempo real
+    `-- i18n/                            i18n: index.js, es.json, en.json, pt.json
+\end{lstlisting}
+
+% =====================================================================
+\section*{Conclusiones}
+\addcontentsline{toc}{section}{Conclusiones}
+
+\begin{itemize}
+  \item La \textbf{arquitectura n-capas} permitió agregar la autenticación, el Web Worker y las nuevas pantallas sin desordenar el resto. Cada pieza nueva entró en la capa que le corresponde, y la separación quedó demostrada al publicar cada capa en un servicio distinto (Netlify, Render y Neon).
+  \item Las \textbf{funciones stateless} (validaciones) se reutilizan en el back-end, el front-end y el Web Worker. Las \textbf{stateful} (bloqueo de edición y usuarios en línea) resuelven un problema real del trabajo en equipo: dos personas no pueden modificar el mismo registro a la vez.
+  \item La \textbf{internacionalización} cubre tanto la interfaz como los errores del servidor, gracias a que los servicios devuelven códigos en lugar de textos.
+  \item La \textbf{validación doble} da respuesta inmediata al usuario y, al mismo tiempo, protege la API de peticiones que no pasan por el formulario.
+  \item Los \textbf{WebSockets} hacen que todos los usuarios vean la misma información al instante, sin recargar la página.
+  \item Los \textbf{servicios REST} exponen cada recurso con métodos y códigos de estado claros. Gracias al \textbf{JWT} son realmente sin estado: el servidor no guarda sesiones, solo verifica la firma del token, que además lleva el rol para autorizar acciones como eliminar.
+  \item El \textbf{Web Worker} procesa archivos de 50\,000 filas en otro hilo, así que la interfaz nunca se congela.
+  \item Las \textbf{llamadas asíncronas} se usaron en tres niveles: esperar una respuesta, cargar varios servicios en paralelo y registrar muchos datos con un límite de peticiones simultáneas, con progreso y opción de detener.
+\end{itemize}
+
+\end{document}
